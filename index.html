@@ -168,7 +168,7 @@ const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären u
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = s => document.querySelector(s);
-const zahl = s => parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const zahl = s => {let t=String(s).replace(/\s/g,""); if(t.includes(",")) t=t.replace(/\./g,""); return parseFloat(t.replace(",","."));};
 const de = (x,n=2) => Number(x).toLocaleString("de-DE",{maximumFractionDigits:n});
 const mischen = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const wahl = a => a[Math.floor(Math.random()*a.length)];
@@ -231,7 +231,7 @@ const RTEXT={
  RB:"Widerstand des Betriebserders am Sternpunkt des Transformators. Über ihn fließt der Strom aus der Erde zurück."
 };
 /* Rundungsregeln: Ergebnis und Anzeige nutzen dieselben Nachkommastellen */
-const fx=(x,d)=>Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fx=(x,d)=>Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
 const NK={RGs:2,RGp:3,RP:3,IFs:1,IFp:1,UP:1,IK:1,UB:1,UF:1};
 const fRG=(S,r)=>fx(r.RG,parallel(S.typ)?NK.RGp:NK.RGs)+" Ω";
 const fIF=(S,r)=>parallel(S.typ)?fx(r.IF,NK.IFp)+" A":fx(r.IF*1000,NK.IFs)+" mA";
@@ -805,6 +805,12 @@ const KARTEN = {
 /* =========================================================
    QUIZ  (k = Matrixkoordinate)
    ========================================================= */
+/* Bilder für Quizfragen – alle Werte stehen im Bild */
+const QS={a1:FS_SKRIPT[0],B:FS_SKRIPT[3],A:FS_SKRIPT[2]};
+QS.AP=Object.assign({},QS.A,{typ:"C",w:Object.assign({},QS.A.w,{RPE:0.2})});
+QS.AN=Object.assign({},QS.A,{w:Object.assign({},QS.A.w,{Rw:2})});
+const QR={A:rechne(QS.A),AP:rechne(QS.AP),AN:rechne(QS.AN)};
+const qBild=S=>szene(S,{});
 const QUIZ = {
  g1:[
   {typ:"mc",k:"IA2",f:"Beim Bohren trifft der Bohrer die Leitung und verbindet L und N direkt. Welche Fehlerart?",o:["Kurzschluss","Leiterschluss","Körperschluss","Erdschluss"],r:0,e:"L und N direkt verbunden, ohne Verbraucher → Kurzschluss."},
@@ -845,15 +851,20 @@ const QUIZ = {
  g7:[
   {typ:"mc",k:"IA2",f:"Ein Gerät ohne Schutzleiter hat Körperschluss, der Mensch steht auf leitendem Boden. Wie liegen die Widerstände?",o:["alle in Reihe","R<sub>PE</sub> parallel zum Menschen","R<sub>K</sub> parallel zu R<sub>B</sub>","alle parallel"],r:0,e:"Nur ein Weg: Trafo – L – Gehäuse – Mensch – Erde – R<sub>B</sub>."},
   {typ:"mc",k:"IA2",f:"Das Gerät ist am Schutzleiter angeschlossen. Welcher Widerstand liegt parallel zum Zweig über den Menschen?",o:["R<sub>PE</sub>","R<sub>L</sub>","Z<sub>T</sub>","R<sub>N</sub>"],r:0,e:"PE-Weg und Mensch-Weg beginnen am Gehäuse und enden am Sternpunkt."},
-  {typ:"zahl",k:"IA3",f:"Skript Aufgabe 1: R<sub>ges</sub> = 2097,29 Ω. Berechne I<sub>F</sub> in mA.",l:109.665,nk:1,einheit:"mA",e:"I<sub>F</sub> = 230 V / 2097,29 Ω = 109,7 mA."},
-  {typ:"zahl",k:"IA3",f:"Skript Aufgabe 1: I<sub>K</sub> = 109,7 mA, R<sub>K</sub> = 1,5 kΩ. Berechne U<sub>B</sub>.",l:164.498,nk:1,einheit:"V",e:"U<sub>B</sub> = 109,7 mA · 1,5 kΩ = 164,5 V."},
+  {typ:"zahl",k:"IA3",bild:()=>qBild(QS.a1),f:"Skript Aufgabe 1 (Bild): R<sub>ges</sub> = 2097,29 Ω. Berechne den Fehlerstrom I<sub>F</sub> in mA.",l:109.665,nk:1,einheit:"mA",e:"I<sub>F</sub> = 230 V / 2097,29 Ω = 109,7 mA."},
+  {typ:"zahl",k:"IA3",bild:()=>qBild(QS.a1),f:"Skript Aufgabe 1 (Bild): Es fließt ein Körperstrom I<sub>K</sub> = 109,7 mA. Berechne mit dem Körperwiderstand aus dem Bild die Berührungsspannung U<sub>B</sub>.",l:164.498,nk:1,einheit:"V",e:"U<sub>B</sub> = 109,7 mA · 1,5 kΩ = 164,5 V."},
   {typ:"mc",k:"IB2",f:"Welcher Widerstand liegt beim Körperschluss NIE im Fehlerstromkreis?",o:["Widerstand des Neutralleiters R<sub>N</sub>","Leitungswiderstand R<sub>L</sub>","Betriebserder R<sub>B</sub>","Transformatorimpedanz Z<sub>T</sub>"],r:0,e:"Der Fehlerstrom fließt über L zum Gehäuse und über PE oder Erde zurück – nicht über N."}],
  g8:[
-  {typ:"zahl",k:"IA3",f:"Kapitel 4.2 Aufgabe 1: Z<sub>T</sub> = 0,02 Ω, R<sub>L</sub> = 0,68 Ω, R<sub>K</sub> = 1 kΩ, R<sub>St</sub> = 20 Ω, R<sub>B</sub> = 0,5 Ω, kein PE. Berechne I<sub>K</sub> in mA.",l:225.225,nk:1,einheit:"mA",e:"R<sub>ges</sub> = 1021,2 Ω; I<sub>K</sub> = 230 V / 1021,2 Ω = 225,2 mA."},
-  {typ:"zahl",k:"IA3",f:"Kapitel 4.2 Aufgabe 2: Z<sub>T</sub> = 0,02 Ω, R<sub>L</sub> = 0,68 Ω, R<sub>K</sub> = 1 kΩ, R<sub>E</sub> = 2 Ω, R<sub>B</sub> = 0,5 Ω, kein PE. Berechne U<sub>B</sub>.",l:229.266,nk:1,einheit:"V",e:"R<sub>ges</sub> = 1003,2 Ω; I<sub>K</sub> = 229,3 mA; U<sub>B</sub> = 229,3 V."},
-  {typ:"zahl",k:"IA3",f:"Kapitel 4.2 Aufgabe 3 (mit PE): R<sub>L</sub> = 0,25 Ω, R<sub>PE</sub> = 0,2 Ω, R<sub>K</sub> = 1000 Ω, R<sub>B</sub> = 5 Ω. Berechne U<sub>B</sub>.",l:101.702,nk:1,einheit:"V",e:"R<sub>P</sub> = 0,2 · 1005 / 1005,2 = 0,19996 Ω; R<sub>ges</sub> = 0,44996 Ω; I<sub>F</sub> = 511,2 A; U<sub>P</sub> = 102,2 V; I<sub>K</sub> = 101,7 mA; U<sub>B</sub> = 101,7 V."},
-  {typ:"mc",k:"IA2",f:"Warum ist der Fehlerstrom bei angeschlossenem Schutzleiter so groß (mehrere 100 A)?",o:["Der kleine R<sub>PE</sub> liegt parallel zum Menschen und bestimmt R<sub>ges</sub>","Weil der Mensch einen kleineren Widerstand hat","Weil der Neutralleiter mitwirkt","Weil der Betriebserder kurzgeschlossen ist"],r:0,e:"R<sub>ges</sub> liegt nur noch bei unter 1 Ω → großer Strom → Sicherung löst schnell aus."},
-  {typ:"mc",k:"IB2",f:"Der Mensch steht auf einer Isoliermatte und berührt nur das Gehäuse eines Geräts ohne PE. Was passiert?",o:["Es fließt kein Körperstrom – es gibt keinen geschlossenen Stromkreis","Es fließt der volle Kurzschlussstrom","Die Sicherung löst aus","Der Strom fließt über den Neutralleiter"],r:0,e:"Ohne zweiten Kontakt zur Erde (R<sub>St</sub> = ∞) ist der Fehlerstromkreis offen. Gefährlich wird es, sobald er ein geerdetes Teil anfasst."}]
+  {typ:"mc",k:"IB2",bild:()=>qBild(QS.A),f:"Sieh dir das Bild genau an: Ist das Gerät an den Schutzleiter angeschlossen?",o:["Nein – die PE-Verbindung zum Gehäuse fehlt (✕)","Ja – über R<sub>PE</sub>","Ja – über den Neutralleiter","Das ist im Bild nicht zu erkennen"],r:0,e:"Die gestrichelte, durchgekreuzte Linie zeigt: kein PE am Gehäuse. Der Fehlerstrom kann nur über den Menschen zurückfließen."},
+  {typ:"mc",k:"IA2",bild:()=>qBild(QS.A),f:"Wie liegen die Widerstände im Fehlerstromkreis dieses Bildes?",o:["Alle in Reihe: Z<sub>T</sub> – R<sub>L</sub> – R<sub>K</sub> – R<sub>St</sub> – R<sub>B</sub>","R<sub>K</sub> parallel zu R<sub>St</sub>","R<sub>K</sub> parallel zu R<sub>B</sub>","Alle parallel"],r:0,e:"Ohne Schutzleiter hat der Strom nur einen Weg: über den Menschen, den Standort und den Betriebserder zurück → Reihenschaltung."},
+  {typ:"zahl",k:"IA3",bild:()=>qBild(QS.A),f:"Berechne mit den Werten im Bild den Gesamtwiderstand R<sub>ges</sub> des Fehlerstromkreises.",l:QR.A.RG,nk:2,einheit:"Ω",e:`R<sub>ges</sub> = 0,02 Ω + 0,68 Ω + 1000 Ω + 20 Ω + 0,5 Ω = ${fx(QR.A.RG,2)} Ω (R<sub>F</sub> = 0 Ω).`},
+  {typ:"mc",k:"IA2",bild:()=>qBild(QS.A),f:`Im Bild fließt ein Körperstrom von ${fx(QR.A.IK*1000,1)} mA. Wie ändert sich der Körperstrom, wenn der Schutzleiter (R<sub>PE</sub> = 0,2 Ω) richtig angeschlossen wäre?`,o:["Er wird deutlich kleiner","Er bleibt gleich","Er wird größer","Er wird genau null"],r:0,e:`Der PE liegt dann parallel zum Menschen und übernimmt fast den ganzen Strom. Der Körperstrom sinkt auf ca. ${fx(QR.AP.IK*1000,1)} mA – und die Sicherung löst wegen des großen Fehlerstroms schnell aus. Null wird er nicht: Ein kleiner Teil fließt weiter über den Menschen.`},
+  {typ:"mc",k:"IA2",bild:()=>qBild(QS.AP),f:"Jetzt ist der Schutzleiter angeschlossen (siehe Bild). Was passiert mit dem Fehlerstrom I<sub>F</sub> im Vergleich zum Gerät ohne PE?",o:["Er steigt auf mehrere hundert Ampere – die Sicherung löst aus","Er sinkt auf wenige Milliampere","Er bleibt gleich groß","Er fließt über den Neutralleiter ab"],r:0,e:`Ohne PE: I<sub>F</sub> = ${fx(QR.A.IF*1000,1)} mA. Mit PE: R<sub>ges</sub> ≈ ${fx(QR.AP.RG,3)} Ω → I<sub>F</sub> ≈ ${fx(QR.AP.IF,1)} A. Genau dieser große Strom lässt den LS-Schalter auslösen.`},
+  {typ:"mc",k:"IB2",bild:()=>qBild(QS.AP),f:"Über welchen Weg fließt in diesem Bild der größte Teil des Fehlerstroms zurück zum Transformator?",o:["Über den Schutzleiter R<sub>PE</sub>","Über den Menschen und den Standort","Über den Neutralleiter","Über L2 und L3"],r:0,e:"R<sub>PE</sub> (0,2 Ω) ist viel kleiner als der Weg über den Menschen (über 1 kΩ). Der Strom nimmt bevorzugt den kleinen Widerstand."},
+  {typ:"mc",k:"IA2",bild:()=>qBild(QS.A),f:"Der Boden in diesem Bild wird nass: R<sub>St</sub> sinkt von 20 Ω auf 2 Ω. Wie ändert sich die Berührungsspannung U<sub>B</sub>?",o:["Sie steigt nur wenig","Sie halbiert sich","Sie steigt auf das Zehnfache","Sie sinkt auf null"],r:0,e:`R<sub>K</sub> = 1000 Ω bestimmt den Strom fast allein. R<sub>ges</sub> sinkt nur von 1021,2 Ω auf 1003,2 Ω → U<sub>B</sub> steigt von ${fx(QR.A.UB,1)} V auf ${fx(QR.AN.UB,1)} V. Gefährlich ist es in beiden Fällen.`},
+  {typ:"mc",k:"IB2",bild:()=>qBild(QS.B),f:"Die Person steht isoliert. Über welchen Widerstand gelangt der Strom in diesem Bild in die Erde?",o:["Über den Erdungswiderstand R<sub>E</sub> des Wasserhahns","Über den Standortwiderstand","Über den Schutzleiter","Gar nicht – es fließt kein Strom"],r:0,e:"Die zweite Hand am geerdeten Wasserhahn schließt den Stromkreis: Gehäuse – Körper – Wasserhahn – R<sub>E</sub> – Erde – R<sub>B</sub>."},
+  {typ:"mc",k:"IA2",bild:()=>qBild(QS.B),f:"Was passiert, wenn die Person im Bild den Wasserhahn loslässt und nur noch das Gehäuse berührt?",o:["Es fließt kein Körperstrom mehr – der Stromkreis ist offen","Der Körperstrom bleibt gleich","Der Körperstrom wird größer","Die Sicherung löst aus"],r:0,e:"Sie steht isoliert (R<sub>St</sub> = ∞). Ohne zweiten Kontakt zur Erde ist der Fehlerstromkreis unterbrochen. Das Gehäuse bleibt aber unter Spannung – der nächste, der es anfasst, ist in Gefahr."},
+  {typ:"mc",k:"IA2",bild:()=>qBild(QS.a1),f:"Welcher Widerstand begrenzt in diesem Bild den Körperstrom am stärksten?",o:["der Körperwiderstand R<sub>K</sub> = 1,5 kΩ","der Übergangswiderstand R<sub>Ü</sub> = 386 Ω","der Erdungswiderstand der Türzarge R<sub>Z</sub> = 210 Ω","der Leitungswiderstand R<sub>L</sub> = 0,68 Ω"],r:0,e:"Alle liegen in Reihe; der größte Widerstand hat den größten Anteil an R<sub>ges</sub> (2097,29 Ω) – das ist R<sub>K</sub>."}]
 };
 
 /* =========================================================
@@ -948,7 +959,7 @@ let Q=null;
 function quizStart(name,fragen,ziel,speicherId){Q={name,fragen:mischen(fragen),nr:0,punkte:0,ziel,speicherId,beantwortet:false,log:[]};quizFrage();}
 function quizFrage(){
  const f=Q.fragen[Q.nr]; Q.beantwortet=false;
- let html=`<div class="fortschritt">Frage ${Q.nr+1} von ${Q.fragen.length} · ${f.k}</div><div class="frage">${f.f}</div>`;
+ let html=`<div class="fortschritt">Frage ${Q.nr+1} von ${Q.fragen.length} · ${f.k}</div>${f.bild?`<div style="max-width:560px;margin:6px 0">${f.bild()}</div>`:""}<div class="frage">${f.f}</div>`;
  if(f.typ==="mc"){ const ord=mischen(f.o.map((_,i)=>i)); html+=`<div class="optionen">${ord.map(i=>`<label id="opt${i}"><input type="radio" name="mc" value="${i}"> ${f.o[i]}</label>`).join("")}</div>`; }
  else if(f.typ==="zahl"){ html+=`<p class="klein"><b>Ergebnis auf ${nkText(f.nk)} runden.</b></p><input type="text" inputmode="decimal" autocomplete="off" id="eing" style="width:190px" placeholder="${nkText(f.nk)}"> ${f.einheit}`; }
  else { const rechts=mischen(f.p.map(x=>x[1])); html+=`<div class="zuord">${f.p.map((x,i)=>`<div><b>${x[0]}</b></div><select id="z${i}"><option value="">– wählen –</option>${rechts.map(r=>`<option>${r}</option>`).join("")}</select>`).join("")}</div>`; }
