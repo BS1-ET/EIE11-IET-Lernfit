@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernfit IET – EIE 11 · Installations- und Energietechnik</title>
+<style>
+
+:root{--rot:#C62828;--rot-hell:#fdecea;--grau:#5f6368;--linie:#dadce0;--bg:#f7f7f8;--gruen:#2e7d32;--gruen-hell:#e8f5e9;--gelb:#f9a825;--gelb-hell:#fff8e1;--blau:#1565c0;--blau-hell:#e3f2fd}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#202124;line-height:1.45}
+header{background:#fff;border-bottom:3px solid var(--rot);padding:10px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+header .logo{border-right:1px solid var(--linie);padding-right:14px;display:flex}
+header h1{font-size:19px;margin:0}
+header .ober{font-size:11px;color:var(--rot);font-weight:bold}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linie)}
+nav button{border:1px solid var(--linie);background:#fff;border-radius:18px;padding:6px 13px;cursor:pointer;font-size:14px}
+nav button.aktiv{background:var(--rot);color:#fff;border-color:var(--rot)}
+main{max-width:1080px;margin:0 auto;padding:18px}
+h2{color:var(--rot);margin:6px 0 12px;font-size:21px}
+h3{margin:14px 0 8px;font-size:17px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:16px;margin-bottom:14px}
+.hinweis{background:var(--gelb-hell);border-left:4px solid var(--gelb);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
+.achtung{background:var(--rot-hell);border-left:4px solid var(--rot);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
+.alltag{background:#f1f8e9;border:1px solid #aed581;border-left:5px solid #7cb342;padding:10px 14px;border-radius:8px;margin:14px 0;font-size:15px}
+.alltag ul{margin:6px 0;padding-left:20px}.alltag li{margin:5px 0}.alltag details{margin-top:8px;background:#fff;border-radius:6px;padding:8px 10px}
+.merke{background:#f1f3f4;border-left:4px solid var(--grau);padding:10px 12px;border-radius:6px;margin:10px 0}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.station{background:#fff;border:2px solid var(--linie);border-radius:12px;padding:14px;cursor:pointer;position:relative;transition:transform .1s}
+.station:hover{transform:translateY(-2px);border-color:var(--rot)}
+.station.zu{cursor:default;opacity:.55;background:#fafafa}
+.station.zu:hover{transform:none;border-color:var(--linie)}
+.station .icon{font-size:30px}
+.station h3{margin:6px 0 4px}
+.station p{margin:0;font-size:13px;color:var(--grau)}
+.station .nr{font-size:12px;color:var(--rot);font-weight:bold}
+.balken{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
+.balken div{height:100%;background:var(--gruen)}
+.status{font-size:12px;margin-top:6px;color:var(--grau)}
+.badge{position:absolute;top:10px;right:10px;font-size:11px;padding:2px 8px;border-radius:10px;background:#eee}
+.badge.ok{background:var(--gruen);color:#fff}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap;border-bottom:1px solid var(--linie)}
+.tabs button{border:none;border-bottom:3px solid transparent;background:none;padding:8px 10px;cursor:pointer;font-size:15px}
+.tabs button.aktiv{border-color:var(--rot);font-weight:bold}
+.btn{background:var(--rot);color:#fff;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;font-size:15px;margin:2px 0}
+.btn.zweit{background:#fff;color:var(--rot);border:1px solid var(--rot)}
+.btn.gruen{background:var(--gruen)}
+.btn.klein{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.flip{perspective:1000px;height:220px;margin:10px 0}
+.flip .innen{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flip.um .innen{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:2px solid var(--linie);background:#fff;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-size:18px}
+.seite.rueck{transform:rotateY(180deg);background:var(--gruen-hell);border-color:var(--gruen);font-size:16px}
+.fach{display:flex;gap:8px;margin:8px 0;font-size:13px;flex-wrap:wrap}
+.fach span{padding:3px 10px;border-radius:10px;background:#eee}
+.frage{font-size:17px;margin:6px 0 10px}
+.optionen label{display:block;border:1px solid var(--linie);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;background:#fff}
+.optionen label:hover{background:#fafafa}
+.optionen label.richtig{background:var(--gruen-hell);border-color:var(--gruen)}
+.optionen label.falsch{background:var(--rot-hell);border-color:var(--rot)}
+input[type=text],select{font-size:16px;padding:7px 9px;border:1px solid #bbb;border-radius:6px}
+input.ok{background:var(--gruen-hell);border-color:var(--gruen)}
+input.nein{background:var(--rot-hell);border-color:var(--rot)}
+#eing,#treing{width:150px}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:15px}
+.feedback.ok{background:var(--gruen-hell);border-left:4px solid var(--gruen)}
+.feedback.nein{background:var(--rot-hell);border-left:4px solid var(--rot)}
+.zuord{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;max-width:680px}
+.fortschritt{font-size:13px;color:var(--grau);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--linie);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f3f4}
+.ergebnis{font-size:22px;font-weight:bold}
+.klein{font-size:13px;color:var(--grau)}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid var(--linie);display:flex;justify-content:space-between;font-size:11px;color:var(--grau)}
+.formel{font-family:"Cambria Math",Georgia,serif;font-size:17px;background:#fff;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;display:inline-block;margin:2px 0}
+svg text{font-family:Arial,sans-serif}
+.zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pfad{display:flex;flex-direction:column;gap:10px}
+.pfad .station{display:flex;gap:14px;align-items:center}
+.pfad .station .icon{min-width:44px;text-align:center}
+.regler{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0;font-size:14px}
+.regler label{display:flex;align-items:center;gap:6px}
+.regler input[type=range]{width:150px}
+.anzeige{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.anzeige div{background:#f1f3f4;border-radius:8px;padding:6px 10px;font-size:14px}
+.anzeige b{font-size:17px}
+.szene{background:#fff;border:1px solid var(--linie);border-radius:10px;width:100%;height:auto;display:block}
+.matrix td:nth-child(n+3){text-align:center;width:70px}
+.matrix input{transform:scale(1.25)}
+.schritt{counter-reset:s;list-style:none;padding:0}
+.schritt li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.schritt li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--rot);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold;font-size:14px;line-height:24px}
+.ozfeld td{border:none;padding:4px 6px}
+@media(max-width:780px){.zwei{grid-template-columns:1fr}header h1{font-size:16px}.zuord{grid-template-columns:1fr}}
+
+
+
+.tb{background:#e3f2fd;border-left:4px solid var(--blau);padding:8px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.luecke{display:inline-block;min-width:50px;border-bottom:1px solid #333}
+.fluss{stroke-dasharray:12 8;animation:fl 0.8s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-20}}
+.btn.klein{color:#fff}.btn.zweit.klein{color:var(--rot)}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="data:image/jpeg;base64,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" alt="Staatliche Berufsschule 1 Bayreuth" height="44"></div>
+
+  <div>
+    <div class="ober">EIE 11 · Informationselektroniker · Installations- und Energietechnik · LF 5</div>
+    <h1>Lernfit IET – deine Lernlandkarte fürs Schuljahr</h1>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer><span>Installations- und Energietechnik · LF 5 Elektroenergieversorgung und Sicherheit von Anlagen und Geräten konzipieren · EIE 11</span><span>index.html</span></footer>
+<script>
+/* =========================================================
+   Lernfit IET EIE 11 – BS1 Bayreuth
+   Installations- und Energietechnik · LF 5
+   Speicherung nur lokal im Browser (keine personenbezogenen Daten)
+   ========================================================= */
+
+/* ---------- Schuljahr: Themen IET 11 (Kapitel der Lernsituation) ---------- */
+const THEMEN = [
+ {id:"kr", nr:1, icon:"🏢", titel:"Projekt Kopierraum: Leitungen verlegen und dimensionieren", text:"Verlegearten, Installationszonen, Spannungsfall, Nennstromregel, Kabel und Leitungen"},
+ {id:"gf", nr:2, icon:"⚠️", titel:"Gefahren des elektrischen Stroms und Sicherheit", text:"Fehlerarten, Wirkungen des Stroms, Berührungsspannung, Schutzarten und Schutzklassen, Sicherheitsregeln, Fehlerstromkreise", aktiv:true},
+ {id:"ab", nr:3, icon:"⏱️", titel:"Abschaltbedingungen von Überstromschutzorganen", text:"Abschaltzeiten, Schleifenimpedanz, Auslösestrom von LS-Schalter und Schmelzsicherung"},
+ {id:"ns", nr:4, icon:"🔌", titel:"Netzsysteme", text:"TN-C, TN-S, TN-C-S, TT und IT – Aufbau und Fehlerschleife"},
+ {id:"rcd", nr:5, icon:"🛡️", titel:"RCD und Schutzmaßnahmen", text:"Fehlerstrom-Schutzeinrichtung, zusätzlicher Schutz, Schutz durch automatische Abschaltung"},
+ {id:"pr", nr:6, icon:"📋", titel:"Prüfen nach DIN VDE 0100-600", text:"Besichtigen, Erproben, Messen, Prüfprotokoll"},
+ {id:"wdh", nr:7, icon:"🎯", titel:"Jahreswiederholung IET 11", text:"Gemischte Aufgaben aus allen Themen"}
+];
+
+/* ---------- Thema 2: Stationen ---------- */
+const THEMA_ST = {
+ gf:[
+ {id:"g1", icon:"⚡", titel:"Fehlerarten", text:"Kurzschluss, Leiterschluss, Körperschluss und Erdschluss sicher unterscheiden", tool:["🔎 Fehler-Trainer","fehlerTrainer"], init:"fehlerBild"},
+ {id:"g2", icon:"🫀", titel:"Folgen des elektrischen Stroms", text:"Wahrnehmbarkeits-, Loslass- und Flimmerschwelle, Wirkungsbereiche ① bis ④, AC und DC", init:"wirkExplorer"},
+ {id:"g3", icon:"🧮", titel:"Berührungsspannung und Körperstrom", text:"U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub>, Grenzwert U<sub>L</sub>", tool:["🧮 Rechentrainer","ubTrainer"]},
+ {id:"g4", icon:"✋", titel:"Direktes und indirektes Berühren", text:"Basisschutz und Fehlerschutz an Beispielen", init:"beruehrBild"},
+ {id:"g5", icon:"🏷️", titel:"Schutzarten und Schutzklassen", text:"IP-Code und Schutzklassen I, II, III – kurz und knapp"},
+ {id:"g6", icon:"🔒", titel:"Die 5 Sicherheitsregeln", text:"Reihenfolge, Sinn jeder Regel, Wiedereinschalten", init:"regelPuzzle"},
+ {id:"g7", icon:"🔴", titel:"Fehlerstromkreise verstehen", text:"Fehlerweg einzeichnen, Ersatzschaltbild, Rechenweg an den Skript-Aufgaben 1 und 2", init:"musterInit"},
+ {id:"g8", icon:"🧩", titel:"Fehlerstromkreis-Trainer", text:"Aufgaben aus Kapitel 4.2 und der Lernzielkontrolle plus Zufallsaufgaben", tool:["🧩 Trainer","fsTrainer"]},
+ {id:"gtest", icon:"🏁", titel:"Abschlusstest Gefahren und Sicherheit", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
+ ]
+};
+const STATIONEN=[].concat(...Object.entries(THEMA_ST).map(([t,a])=>a.map(x=>Object.assign(x,{thema:t}))));
+const TEST_ANZ={gf:{n:12,anz:{g1:2,g2:2,g3:2,g4:1,g5:1,g6:1,g7:1,g8:2}}};
+const LEIT={
+ gf:`Du arbeitest bei der <i>Elektro Rotmain GmbH</i> in Bayreuth (fiktiv). Nächste Woche installierst du die Steckdosen im Kopierraum der Agentur. Vorher bekommst du von deiner Meisterin Frau Hofmann eine Sicherheitsunterweisung – Anlass ist ein Unfallbericht: Ein Kollege vom Störungsdienst stellte seinen Werkzeugkasten auf einen defekten Elektroherd und bekam einen Stromschlag. Frau Hofmann will, dass du erklären kannst, <b>was da passiert ist</b>, <b>wie gefährlich</b> es war und <b>wie man den Fehlerstrom berechnet</b>. Erst nach dem bestandenen Abschlusstest darfst du mit auf die Baustelle.`
+};
+
+/* ---------- Lernziele (Handlungskompetenzmatrix) ---------- */
+const ZIELE_T = {gf:[
+ ["IA1","nennen die Fehlerarten, die Schutzklassen, die Bedeutung des IP-Codes und die fünf Sicherheitsregeln in der richtigen Reihenfolge."],
+ ["IA2","erklären die Wirkungsbereiche des Stroms (Wahrnehmbarkeits-, Loslass- und Flimmerschwelle), den Unterschied AC/DC und den Unterschied zwischen direktem und indirektem Berühren."],
+ ["IA3","berechnen Körperstrom, Berührungsspannung und Fehlerspannung in Fehlerstromkreisen mit Reihen- und Parallelschaltung."],
+ ["IB2","zeichnen den Fehlerstromkreis in eine Anlage ein und erstellen das Ersatzschaltbild."],
+ ["IC2","wenden vor jeder Arbeit die fünf Sicherheitsregeln an und begründen, warum keine Regel ausgelassen werden darf."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+]};
+const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (einzeichnen, Ersatzschaltbild)",IC2:"Sicher und verantwortungsvoll handeln"};
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = s => document.querySelector(s);
+const zahl = s => parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const de = (x,n=2) => Number(x).toLocaleString("de-DE",{maximumFractionDigits:n});
+const mischen = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const wahl = a => a[Math.floor(Math.random()*a.length)];
+const zufall = (a,b,schritt=1) => Math.round((a+Math.random()*(b-a))/schritt)*schritt;
+function ohm(r){ if(r===Infinity) return "∞"; if(r>=1000) return de(r/1000,3)+" kΩ"; return de(r,r<10?3:2)+" Ω"; }
+function amp(i){ return Math.abs(i)<1 ? de(i*1000,1)+" mA" : de(i,1)+" A"; }
+/* Formelzeichen mit Index: HTML und SVG */
+const fz=(b,i)=>`${b}<sub>${i}</sub>`;
+const sz=(b,i)=>`${b}<tspan font-size="10" dy="4">${i}</tspan><tspan dy="-4"></tspan>`;
+
+/* ---------- Speicher (nur lokal) ---------- */
+const SPEICHER = "lernfit_eie11_iet_v1";
+let stand = {quiz:{}, fach:{}, matrix:{}, trainer:{}};
+function laden(){try{const s=JSON.parse(localStorage.getItem(SPEICHER));if(s)stand=Object.assign(stand,s);}catch(e){}}
+function sichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(stand));}catch(e){}}
+laden();
+(function(){const p=new URLSearchParams(location.search).get("lehrer");
+ if(p==="1"){stand.lehrer=true;sichern();} else if(p==="0"){delete stand.lehrer;sichern();}})();
+function frei(id){ return true; /* alle Stationen offen: Schueler waehlen nach ihren Schwaechen */ }
+function naechste(id){const st=STATIONEN.find(s=>s.id===id);if(!st)return null;const a=THEMA_ST[st.thema];return a[a.indexOf(st)+1];}
+function themaVon(id){const st=STATIONEN.find(s=>s.id===id);return st?st.thema:"gf";}
+const mk=(t,k)=>t+"_"+k;
+
+/* =========================================================
+   GRAFIK-BAUSTEINE (Schaltzeichen nach IEC 60617)
+   ========================================================= */
+const BLITZ=(x1,y1,x2,y2,f="#C62828")=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=(y2-y1)*0.25,dy=(x1-x2)*0.25;
+ return `<polyline points="${x1},${y1} ${mx+dx},${my+dy} ${mx-dx},${my-dy} ${x2},${y2}" fill="none" stroke="${f}" stroke-width="3" stroke-linejoin="round"/>`;};
+const RH=(x,y,txt="",w=40,h=16)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#fff" stroke="#000" stroke-width="2"/>${txt?`<text x="${x}" y="${y-h/2-5}" font-size="13" text-anchor="middle">${txt}</text>`:""}`;
+const RV=(x,y,txt="",anker="start",h=36,w=16)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#fff" stroke="#000" stroke-width="2"/>${txt?`<text x="${anker==="start"?x+w/2+5:x-w/2-5}" y="${y+5}" font-size="13" text-anchor="${anker}">${txt}</text>`:""}`;
+const ERDE=(x,y)=>`<line x1="${x-12}" y1="${y}" x2="${x+12}" y2="${y}" stroke="#000" stroke-width="2"/><line x1="${x-8}" y1="${y+5}" x2="${x+8}" y2="${y+5}" stroke="#000" stroke-width="2"/><line x1="${x-4}" y1="${y+10}" x2="${x+4}" y2="${y+10}" stroke="#000" stroke-width="2"/>`;
+const SPULE=(x,y)=>`<path d="M${x} ${y} a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" fill="none" stroke="#000" stroke-width="2"/>`;
+const BODEN=(x1,x2,y)=>{let g=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#6d4c41" stroke-width="2"/>`;for(let x=x1;x<x2;x+=12)g+=`<line x1="${x}" y1="${y}" x2="${x+8}" y2="${y+8}" stroke="#6d4c41" stroke-width="1"/>`;return g;};
+const FLUSS=(pts,f="#C62828",cls="fluss")=>`<polyline class="${cls}" points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${f}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`;
+function mensch(x,y,arme,farbe="#1565c0"){ /* Kopfmitte x,y; arme: Liste von Endpunkten */
+ let g=`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${farbe}" stroke-width="3"/>
+ <line x1="${x}" y1="${y+13}" x2="${x}" y2="${y+75}" stroke="${farbe}" stroke-width="4"/>
+ <line x1="${x}" y1="${y+75}" x2="${x-18}" y2="${y+125}" stroke="${farbe}" stroke-width="4"/>
+ <line x1="${x}" y1="${y+75}" x2="${x+18}" y2="${y+125}" stroke="${farbe}" stroke-width="4"/>`;
+ arme.forEach(a=>{g+=`<line x1="${x}" y1="${y+30}" x2="${a[0]}" y2="${a[1]}" stroke="${farbe}" stroke-width="4" stroke-linecap="round"/>`;});
+ return g;
+}
+
+/* =========================================================
+   FEHLERSTROMKREISE – Szene, Ersatzschaltbild, Rechnung
+   Typ A: Gerät ohne PE, Mensch steht auf leitendem Standort (R_St)
+   Typ B: Gerät ohne PE, Mensch fasst geerdetes Teil (R_E), Standort isoliert
+   Typ C: Gerät mit PE, Mensch steht auf leitendem Standort  -> PE parallel
+   Typ D: Gerät mit PE, Mensch fasst geerdetes Teil           -> PE parallel
+   ========================================================= */
+const RNAME={ZT:["Z","T"],RL:["R","L"],RF:["R","F"],RPE:["R","PE"],RK:["R","K"],RSt:["R","St"],RE:["R","E"],RB:["R","B"],RN:["R","N"]};
+const RTEXT={
+ ZT:"Impedanz der Transformatorwicklung – hier beginnt und endet der Fehlerstrom (Sternpunkt).",
+ RL:"Widerstand des Außenleiters L vom Transformator bis zum Gerät (Hinleitung).",
+ RF:"Übergangswiderstand an der Fehlerstelle. Vollkommener Körperschluss: R<sub>F</sub> = 0 Ω.",
+ RPE:"Widerstand des Schutzleiters vom Gerätegehäuse zurück zum Sternpunkt.",
+ RK:"Körperwiderstand des Menschen. Wird nie berechnet, sondern vorgegeben: 1 kΩ bis 1,5 kΩ.",
+ RSt:"Standortwiderstand: Übergang von den Füßen (Schuhe, Boden) zur Erde. Isolierender Standort: R<sub>St</sub> = ∞.",
+ RE:"Erdungswiderstand eines geerdeten Teils, das der Mensch zusätzlich anfasst (Wasserhahn, Heizkörper, Türzarge).",
+ RB:"Widerstand des Betriebserders am Sternpunkt des Transformators. Über ihn fließt der Strom aus der Erde zurück."
+};
+/* Rundungsregeln: Ergebnis und Anzeige nutzen dieselben Nachkommastellen */
+const fx=(x,d)=>Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const NK={RGs:2,RGp:3,RP:3,IFs:1,IFp:1,UP:1,IK:1,UB:1,UF:1};
+const fRG=(S,r)=>fx(r.RG,parallel(S.typ)?NK.RGp:NK.RGs)+" Ω";
+const fIF=(S,r)=>parallel(S.typ)?fx(r.IF,NK.IFp)+" A":fx(r.IF*1000,NK.IFs)+" mA";
+const fIK=r=>fx(r.IK*1000,NK.IK)+" mA";
+function rn(k,sz2){const n=RNAME[k];return sz2?sz(n[0],n[1]):fz(n[0],n[1]);}
+function parallel(t){return t==="C"||t==="D";}
+function amBoden(t){return t==="A"||t==="C";}
+
+/* ---- Rechnung ---- */
+function rechne(S){
+ const w=S.w, Rw=w.Rw, pers=w.RK+Rw+(parallel(S.typ)?w.RB:0);
+ const r={};
+ if(!parallel(S.typ)){
+  r.RG=w.ZT+w.RL+w.RF+w.RK+Rw+w.RB; r.IF=230/r.RG; r.IK=r.IF;
+ } else {
+  r.Rpers=pers; r.RP=w.RPE*pers/(w.RPE+pers); r.RG=w.ZT+w.RL+w.RF+r.RP; r.IF=230/r.RG; r.UP=r.IF*r.RP; r.IK=r.UP/pers;
+ }
+ r.UB=r.IK*w.RK; r.UF=r.IK*(w.RK+Rw);
+ return r;
+}
+function wname(S){return S.rwName||(amBoden(S.typ)?["R","St"]:["R","E"]);}
+function loesungsweg(S){
+ const w=S.w,r=rechne(S),wn=wname(S),RW=fz(wn[0],wn[1]),RFn=S.rfName?fz(S.rfName[0],S.rfName[1]):fz("R","F");
+ const reihe=[[fz("Z","T"),w.ZT],[fz("R","L"),w.RL]]; if(w.RF>0)reihe.push([RFn,w.RF]);
+ let h=`<p class="klein">Zwischenwerte ungerundet im Taschenrechner weiterverwenden, nur die Ergebnisse runden.</p><ol class="schritt">`;
+ if(!parallel(S.typ)){
+  const alle=reihe.concat([[fz("R","K"),w.RK],[RW,w.Rw],[fz("R","B"),w.RB]]);
+  h+=`<li><b>Reihenschaltung</b> – der Strom hat nur einen Weg: ${fz("R","ges")} = ${alle.map(a=>a[0]).join(" + ")}<br>${fz("R","ges")} = ${alle.map(a=>ohm(a[1])).join(" + ")} = <b>${fRG(S,r)}</b></li>
+  <li>${fz("I","F")} = U<sub>0</sub> / ${fz("R","ges")} = 230 V / ${fRG(S,r)} = <b>${fIF(S,r)}</b> (= Körperstrom ${fz("I","K")})</li>`;
+ } else {
+  h+=`<li><b>Zweig über den Menschen</b> (Reihe): ${fz("R","K")} + ${RW} + ${fz("R","B")} = ${ohm(w.RK)} + ${ohm(w.Rw)} + ${ohm(w.RB)} = ${ohm(r.Rpers)}</li>
+  <li><b>Parallelschaltung</b> mit dem Schutzleiter: ${fz("R","P")} = ${fz("R","PE")} · ${fz("R","Mensch")} / (${fz("R","PE")} + ${fz("R","Mensch")}) = ${ohm(w.RPE)} · ${ohm(r.Rpers)} / (${ohm(w.RPE)} + ${ohm(r.Rpers)}) = <b>${fx(r.RP,NK.RP)} Ω</b><br><span class="klein">Der kleine Schutzleiterwiderstand bestimmt fast allein den Wert.</span></li>
+  <li><b>Gesamtwiderstand</b> (Reihe): ${fz("R","ges")} = ${reihe.map(a=>a[0]).join(" + ")} + ${fz("R","P")} = ${reihe.map(a=>ohm(a[1])).join(" + ")} + ${fx(r.RP,NK.RP)} Ω = <b>${fRG(S,r)}</b></li>
+  <li>${fz("I","F")} = U<sub>0</sub> / ${fz("R","ges")} = 230 V / ${fRG(S,r)} = <b>${fIF(S,r)}</b> – ein sehr großer Strom, die Sicherung löst aus.</li>
+  <li>Spannung an der Parallelschaltung: ${fz("U","P")} = ${fz("I","F")} · ${fz("R","P")} = ${fIF(S,r)} · ${fx(r.RP,NK.RP)} Ω = <b>${fx(r.UP,NK.UP)} V</b></li>
+  <li>Körperstrom: ${fz("I","K")} = ${fz("U","P")} / ${fz("R","Mensch")} = ${fx(r.UP,NK.UP)} V / ${ohm(r.Rpers)} = <b>${fIK(r)}</b></li>`;
+ }
+ h+=`<li>Berührungsspannung: ${fz("U","B")} = ${fz("I","K")} · ${fz("R","K")} = ${fIK(r)} · ${ohm(w.RK)} = <b>${fx(r.UB,NK.UB)} V</b> ${r.UB>50?'<span style="color:var(--rot)">&gt; 50 V – lebensgefährlich!</span>':'≤ 50 V'}</li>
+  <li>Fehlerspannung (Gehäuse gegen Bezugserde): ${fz("U","F")} = ${fz("I","K")} · (${fz("R","K")} + ${RW}) = ${fIK(r)} · ${ohm(w.RK+w.Rw)} = <b>${fx(r.UF,NK.UF)} V</b></li></ol>`;
+ return h;
+}
+
+/* ---- Szene (Anlagenbild) ---- */
+function szene(S,opt={}){
+ const t=S.typ,w=S.w,mitW=opt.werte!==false,wn=wname(S);
+ const lab=(k,txt)=>{const n=k==="Rw"?wn:(k==="RF"&&S.rfName?S.rfName:RNAME[k]);return sz(n[0],n[1])+(mitW&&txt!==undefined?" = "+txt:"");};
+ let g=`<svg class="szene" viewBox="0 0 660 430" style="max-width:660px">`;
+ // Netz
+ [["L1",40],["L2",62],["L3",84]].forEach(([n,y])=>{g+=SPULE(22,y)+`<line x1="58" y1="${y}" x2="635" y2="${y}" stroke="#000" stroke-width="2"/><text x="640" y="${y+4}" font-size="12">${n}</text>`;});
+ g+=`<line x1="22" y1="40" x2="22" y2="128" stroke="#000" stroke-width="2"/><line x1="22" y1="106" x2="635" y2="106" stroke="#000" stroke-width="2"/><text x="640" y="110" font-size="12">N</text>
+  <line x1="22" y1="128" x2="635" y2="128" stroke="#2e7d32" stroke-width="2" stroke-dasharray="12 4 3 4"/><text x="640" y="132" font-size="12" fill="#2e7d32">PE</text>
+  <circle cx="22" cy="106" r="3"/><circle cx="22" cy="128" r="3"/>
+  <text x="64" y="24" font-size="13">${lab("ZT",ohm(w.ZT))}</text><text x="28" y="150" font-size="11" fill="#5f6368">Trafo-Sternpunkt</text>
+  <line x1="22" y1="128" x2="22" y2="395" stroke="#000" stroke-width="2"/>${RV(22,250,"",0)}<text x="34" y="245" font-size="13">${lab("RB",ohm(w.RB))}</text>${ERDE(22,412)}<line x1="22" y1="395" x2="22" y2="412" stroke="#000" stroke-width="2"/>`;
+ g+=RH(205,40,"")+`<text x="205" y="24" font-size="13" text-anchor="middle">${lab("RL",ohm(w.RL))}</text>`;
+ // Geraet
+ g+=`<rect x="280" y="230" width="120" height="80" rx="4" fill="#eceff1" stroke="#455a64" stroke-width="4"/><text x="340" y="326" font-size="12" text-anchor="middle" fill="#455a64">${S.geraet||"Gerät"}</text>
+  <circle cx="300" cy="40" r="3"/><line x1="300" y1="40" x2="300" y2="272" stroke="#000" stroke-width="2"/>
+  <circle cx="360" cy="106" r="3"/><line x1="360" y1="106" x2="360" y2="272" stroke="#000" stroke-width="2"/>
+  <rect x="318" y="264" width="24" height="16" fill="#fff" stroke="#000" stroke-width="2"/><line x1="300" y1="272" x2="318" y2="272" stroke="#000" stroke-width="2"/><line x1="342" y1="272" x2="360" y2="272" stroke="#000" stroke-width="2"/>
+  ${BLITZ(300,246,283,258)}<text x="276" y="250" font-size="13" text-anchor="end">${lab("RF",w.RF>0?ohm(w.RF):"0 Ω")}</text>`;
+ // Schutzleiter
+ if(parallel(t)){
+  g+=`<circle cx="390" cy="128" r="3"/><line x1="390" y1="128" x2="390" y2="230" stroke="#2e7d32" stroke-width="3"/>`+RH(235,128,"")+`<text x="235" y="150" font-size="13" text-anchor="middle" fill="#2e7d32">${lab("RPE",ohm(w.RPE))}</text>`;
+ } else {
+  g+=`<line x1="390" y1="128" x2="390" y2="230" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="4 4"/><text x="372" y="190" font-size="22" fill="#C62828" text-anchor="middle">✕</text><text x="398" y="180" font-size="11" fill="#C62828">kein PE</text>`;
+ }
+ // Mensch
+ if(amBoden(t)){
+  g+=mensch(470,200,[[402,262],[505,265]])+BODEN(420,530,326)+`<line x1="470" y1="326" x2="470" y2="395" stroke="#000" stroke-width="2"/>`+RV(470,358,"",0)+`<text x="484" y="362" font-size="13">${lab("Rw",w.Rw>0?ohm(w.Rw):"≈ 0 Ω")}</text><text x="534" y="322" font-size="11" fill="#6d4c41">Standort</text>`;
+ } else {
+  g+=mensch(470,200,[[402,262],[548,222]])+`<rect x="425" y="326" width="95" height="10" fill="#fdd835" stroke="#9e7c00"/><text x="472" y="352" font-size="11" text-anchor="middle" fill="#9e7c00">isoliert: ${sz("R","St")} = ∞</text>
+  <line x1="548" y1="222" x2="566" y2="222" stroke="#78909c" stroke-width="6"/><line x1="566" y1="170" x2="566" y2="395" stroke="#78909c" stroke-width="6"/>`+RV(566,330,"",0)+`<text x="580" y="334" font-size="13">${lab("Rw",ohm(w.Rw))}</text><text x="580" y="190" font-size="11" fill="#546e7a">${S.teil||"geerdetes Teil"}</text>`;
+ }
+ g+=`<text x="492" y="196" font-size="13">${lab("RK",ohm(w.RK))}</text>`;
+ g+=BODEN(10,640,395)+`<text x="300" y="422" font-size="11" fill="#6d4c41">Erde (Bezugserde)</text>`;
+ // Fehlerweg
+ if(opt.weg){ fehlerweg(S).slice(0,opt.weg).forEach(p=>p.forEach(z=>g+=FLUSS(z))); }
+ return g+`</svg>`;
+}
+function fehlerweg(S){ /* Liste von Schritten, je Schritt mehrere Linienzuege */
+ const t=S.typ;
+ const hin=[[[22,40],[58,40],[300,40],[300,246],[283,258]]];
+ const pe=[[[283,258],[283,232],[390,232],[390,128],[22,128]]];
+ const bodenW=[[[283,258],[283,308],[398,308],[398,262],[470,230],[470,275],[470,395],[22,395],[22,128]]];
+ const erdeW=[[[283,258],[283,308],[398,308],[398,262],[470,230],[548,222],[566,222],[566,395],[22,395],[22,128]]];
+ const mw=amBoden(t)?bodenW:erdeW;
+ return parallel(t)?[hin,pe,mw]:[hin,mw];
+}
+function wegTexte(S){
+ const t=S.typ, wn=wname(S), RW=fz(wn[0],wn[1]);
+ const a=[`<b>Hinweg:</b> Der Strom kommt aus der Transformatorwicklung (${fz("Z","T")}), fließt über den Außenleiter L1 (${fz("R","L")}) zum Gerät und über die Fehlerstelle (${fz("R","F")}) auf das Gehäuse.`];
+ if(parallel(t)) a.push(`<b>Rückweg 1 – Schutzleiter:</b> Vom Gehäuse fließt der größte Teil des Stroms über den Schutzleiter (${fz("R","PE")}) direkt zurück zum Sternpunkt.`);
+ a.push(`<b>${parallel(t)?"Rückweg 2":"Rückweg"} – durch den Menschen:</b> Vom Gehäuse über die Hand durch den Körper (${fz("R","K")}), dann ${amBoden(t)?`über die Füße und den Standort (${RW})`:`über die andere Hand und das geerdete Teil (${RW})`} in die Erde und über den Betriebserder (${fz("R","B")}) zurück zum Sternpunkt.`+(parallel(t)?" Beide Rückwege beginnen am Gehäuse und enden am Sternpunkt → sie liegen <b>parallel</b>.":" Es gibt nur einen Weg → alle Widerstände liegen in <b>Reihe</b>."));
+ return a;
+}
+
+/* ---- Ersatzschaltbild ---- */
+function esb(S){
+ const t=S.typ,w=S.w,wn=wname(S),rf=S.rfName||RNAME.RF;
+ const reihe=[[sz("Z","T"),w.ZT],[sz("R","L"),w.RL]]; if(w.RF>0) reihe.push([sz(rf[0],rf[1]),w.RF]);
+ const mensch=[[sz("R","K"),w.RK,1],[sz(wn[0],wn[1]),w.Rw],[sz("R","B"),w.RB]];
+ const dy=56; let y=40, g="";
+ const res=(x,yy,txt,wert,ub)=>RV(x,yy,"",0)+`<text x="${x+14}" y="${yy+5}" font-size="13">${txt} = ${ohm(wert)}</text>`+(ub?`<line x1="${x-22}" y1="${yy-18}" x2="${x-22}" y2="${yy+16}" stroke="#1565c0" stroke-width="2" marker-end="url(#pb)"/><text x="${x-32}" y="${yy+4}" font-size="13" fill="#1565c0" text-anchor="end">${sz("U","B")}</text>`:"");
+ const X=200;
+ g+=`<line x1="60" y1="20" x2="${X}" y2="20" stroke="#000" stroke-width="2"/><line x1="${X}" y1="20" x2="${X}" y2="${y-18}" stroke="#000" stroke-width="2"/>
+  <line x1="95" y1="12" x2="140" y2="12" stroke="#C62828" stroke-width="2" marker-end="url(#pr)"/><text x="145" y="15" font-size="13" fill="#C62828">${sz("I","F")}</text>`;
+ const liste=parallel(t)?reihe:reihe.concat(mensch);
+ liste.forEach((r,i)=>{ g+=res(X,y,r[0],r[1],r[2]); g+=`<line x1="${X}" y1="${y+18}" x2="${X}" y2="${y+dy-18}" stroke="#000" stroke-width="2"/>`; y+=dy; });
+ let unten;
+ if(parallel(t)){
+  const yk=y-18, X2=390; g+=`<circle cx="${X}" cy="${yk}" r="3"/><line x1="${X}" y1="${yk}" x2="${X2}" y2="${yk}" stroke="#000" stroke-width="2"/>`;
+  g+=`<line x1="${X}" y1="${yk}" x2="${X}" y2="${yk+20}" stroke="#000" stroke-width="2"/>`+res(X,yk+18+20,sz("R","PE"),w.RPE);
+  let y2=yk+38; mensch.forEach(r=>{g+=`<line x1="${X2}" y1="${y2-38}" x2="${X2}" y2="${y2-18}" stroke="#000" stroke-width="2"/>`+res(X2,y2,r[0],r[1],r[2]); y2+=dy;});
+  unten=y2-dy+18+18;
+  g+=`<line x1="${X}" y1="${yk+56}" x2="${X}" y2="${unten}" stroke="#000" stroke-width="2"/><line x1="${X2}" y1="${y2-dy+18}" x2="${X2}" y2="${unten}" stroke="#000" stroke-width="2"/><line x1="${X}" y1="${unten}" x2="${X2}" y2="${unten}" stroke="#000" stroke-width="2"/><circle cx="${X}" cy="${unten}" r="3"/>
+   <text x="${X2+70}" y="${yk+14}" font-size="11" fill="#5f6368">Zweig Mensch</text>`;
+ } else unten=y-18+6;
+ const ym=(20+unten)/2;
+ g+=`<line x1="60" y1="20" x2="60" y2="${ym-22}" stroke="#000" stroke-width="2"/><circle cx="60" cy="${ym}" r="22" fill="#fff" stroke="#000" stroke-width="2"/><line x1="60" y1="${ym-22}" x2="60" y2="${ym+22}" stroke="#000" stroke-width="2"/>
+  <line x1="60" y1="${ym+22}" x2="60" y2="${unten}" stroke="#000" stroke-width="2"/><line x1="60" y1="${unten}" x2="${X}" y2="${unten}" stroke="#000" stroke-width="2"/>
+  <line x1="28" y1="${ym-30}" x2="28" y2="${ym+30}" stroke="#000" stroke-width="2" marker-end="url(#ps)"/><text x="24" y="${ym+50}" font-size="13" text-anchor="middle">${sz("U","0")}</text><text x="24" y="${ym+65}" font-size="12" text-anchor="middle">230 V</text>`;
+ const H=unten+20, W=parallel(t)?610:440;
+ return `<svg class="szene" viewBox="0 0 ${W} ${H}" style="max-width:${W}px"><defs>
+  <marker id="pr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8z" fill="#C62828"/></marker>
+  <marker id="pb" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8z" fill="#1565c0"/></marker>
+  <marker id="ps" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8z" fill="#000"/></marker></defs>${g}</svg>`;
+}
+
+/* ---- Aufgaben aus dem Skript ---- */
+const FS_SKRIPT=[
+ {id:"a1",titel:"Skript 2.1.8 – Aufgabe 1",text:"Ein Unfall soll rekonstruiert werden. Eine Frau (Körperwiderstand 1,5 kΩ) berührt gleichzeitig ein defektes Gerät der Schutzklasse I, das <b>nicht an den Schutzleiter angeschlossen</b> ist, und eine metallene Türzarge. Sie steht isoliert (Standortwiderstand ∞).",typ:"B",geraet:"Gerät SK I",teil:"Türzarge",rwName:["R","Z"],rfName:["R","Ü"],w:{ZT:0.01,RL:0.68,RF:386,RK:1500,Rw:210,RB:0.6}},
+ {id:"a2",titel:"Skript 2.1.8 – Aufgabe 2",text:"Vollkommener Körperschluss (R<sub>F</sub> = 0 Ω). Der <b>Schutzleiter ist vorschriftsmäßig angeschlossen</b>. Der Mensch (R<sub>K</sub> = 600 Ω laut Skript) fasst das Gehäuse und ein geerdetes Teil an der Wand, er steht isoliert.",typ:"D",geraet:"Gerät SK I",teil:"geerdetes Rohr",w:{ZT:0.01,RL:0.2,RF:0,RPE:0.28,RK:600,Rw:100,RB:1}},
+ {id:"z1",titel:"Kapitel 4.2 – Aufgabe 1",text:"Ein Motor ohne Schutzleiter hat einen vollkommenen Körperschluss. Ein Mensch (R<sub>K</sub> = 1 kΩ) berührt das Motorgehäuse und steht auf dem Boden (Standortwiderstand 20 Ω).",typ:"A",geraet:"Motor",w:{ZT:0.02,RL:0.68,RF:0,RK:1000,Rw:20,RB:0.5}},
+ {id:"z2",titel:"Kapitel 4.2 – Aufgabe 2",text:"Eine Tischleuchte ohne Schutzleiter hat einen vollkommenen Körperschluss. Der Mensch (R<sub>K</sub> = 1 kΩ) steht isoliert und fasst gleichzeitig den Wasserhahn (Erdungswiderstand 2 Ω).",typ:"B",geraet:"Tischleuchte",teil:"Wasserhahn",w:{ZT:0.02,RL:0.68,RF:0,RK:1000,Rw:2,RB:0.5}},
+ {id:"z3",titel:"Kapitel 4.2 – Aufgabe 3",text:"Das Gerät ist am Schutzleiter angeschlossen und hat einen Körperschluss. Zuleitung 0,25 Ω, Schutzleiter 0,20 Ω, Mensch 1000 Ω, Betriebserder 5 Ω. Alle anderen Widerstände sind vernachlässigbar (auch der Standort).",typ:"C",geraet:"Gerät SK I",w:{ZT:0,RL:0.25,RF:0,RPE:0.2,RK:1000,Rw:0,RB:5}},
+ {id:"lz",titel:"Lernzielkontrolle – Aufgabe 3",text:"Ein Mensch (1000 Ω) berührt das Gehäuse, Standortwiderstand 80 Ω. Der Schutzleiter der Anschlussleitung ist fachgerecht angeschlossen, der Anlagenerder ist defekt (R<sub>A</sub> = ∞, spielt deshalb keine Rolle).",typ:"C",geraet:"Gerät SK I",w:{ZT:0.2,RL:0.25,RF:0,RPE:0.21,RK:1000,Rw:80,RB:5}}
+];
+/* ---- Zufallsaufgaben ---- */
+const FS_KONTEXT={
+ A:[["Waschmaschine","Im Keller ist bei der Waschmaschine der Schutzleiter in der Steckdose abgerissen. Durch Vibration liegt der Außenleiter am Gehäuse. Du fasst das Gehäuse an und stehst auf dem Betonboden."],["Bohrmaschine","Eine Bohrmaschine der Schutzklasse I hat einen unterbrochenen Schutzleiter und einen Körperschluss. Der Heimwerker steht im Garten auf feuchtem Rasen."],["Kreissäge","Auf der Baustelle wird eine Tischkreissäge über eine selbstgebaute Verlängerung ohne Schutzleiter betrieben. Körperschluss! Der Arbeiter steht auf dem Estrich."]],
+ B:[["Stehleuchte","Eine Stehleuchte aus Metall ist über einen Adapter ohne Schutzleiter angeschlossen und hat Körperschluss. Die Bewohnerin steht auf dem Teppich (isoliert) und fasst gleichzeitig den Heizkörper.","Heizkörper"],["Kühlschrank","Der Kühlschrank ohne Schutzleiter hat Körperschluss. Der Mieter steht auf Holzboden (isoliert) und fasst gleichzeitig den Wasserhahn.","Wasserhahn"],["Gerät SK I","Ein Gerät ohne Schutzleiteranschluss hat Körperschluss. Ein Kunde steht auf einer Gummimatte und berührt gleichzeitig die geerdete Metalltürzarge.","Türzarge"]],
+ C:[["Elektroherd","Am Elektroherd (Schutzleiter angeschlossen) liegt der Außenleiter am Gehäuse. Bis die Sicherung auslöst, fasst jemand das Gehäuse an und steht auf dem Fliesenboden."],["Waschmaschine","Die Waschmaschine mit angeschlossenem Schutzleiter hat Körperschluss. Eine Person fasst sie an und steht auf dem Kellerboden."]],
+ D:[["Geschirrspüler","Der Geschirrspüler (Schutzleiter angeschlossen) hat Körperschluss. Die Person steht auf einer Gummimatte und fasst gleichzeitig die Spüle mit Wasserleitung.","Spüle / Wasserltg."],["Elektroherd","Der Elektroherd (Schutzleiter angeschlossen) hat Körperschluss. Die Person steht isoliert und fasst gleichzeitig den Heizkörper.","Heizkörper"]]
+};
+function fsZufall(){
+ const typ=wahl(["A","B","C","D"]), k=wahl(FS_KONTEXT[typ]);
+ const w={ZT:zufall(0.01,0.05,0.01),RL:zufall(0.2,1.2,0.01),RF:Math.random()<0.6?0:zufall(20,400,10),RK:wahl([1000,1000,1200,1300,1500]),RB:zufall(0.5,5,0.5)};
+ if(parallel(typ)) w.RPE=zufall(0.15,0.8,0.01);
+ w.Rw=amBoden(typ)?zufall(10,200,5):zufall(2,300,1);
+ return {id:"zz",titel:"Zufallsaufgabe",text:k[1]+(w.RF>0?" An der Fehlerstelle bleibt ein Übergangswiderstand.":" Es ist ein vollkommener Körperschluss."),typ,geraet:k[0],teil:k[2],w};
+}
+
+/* =========================================================
+   ERKLÄRUNGEN DER STATIONEN
+   ========================================================= */
+const TB=(thema)=>`<div class="tb">📘 <b>Tabellenbuch:</b> ${thema} – Seite <span class="luecke">______</span> (Auflage ______) · Fachkunde: Kapitel „${thema}“</div>`;
+const INFO = {
+g1:()=>`
+ <p>Beim Unfall am Elektroherd hatte das Gehäuse Spannung. Doch nicht jeder Fehler ist gleich: Je nachdem, <b>welche Teile</b> sich berühren, spricht man von einer anderen Fehlerart. Ursache ist fast immer ein <b>Isolationsfehler</b> (Quetschung, Scheuerstelle, fehlende Zugentlastung, Feuchtigkeit).</p>
+ <div class="zwei"><div><div id="viz"></div></div>
+ <div><table>
+  <tr><th>Fehlerart</th><th>Was ist verbunden?</th><th>Folge</th></tr>
+  <tr><td><b>Kurzschluss</b></td><td>zwei aktive Leiter (L–N, L1–L2) <b>ohne</b> Verbraucher dazwischen</td><td>sehr großer Strom, Sicherung löst sofort aus</td></tr>
+  <tr><td><b>Leiterschluss</b></td><td>zwei aktive Leiter, aber <b>mit</b> Verbraucher (Nutzwiderstand) im Weg</td><td>Strom kaum größer, Sicherung löst meist <b>nicht</b> aus – Gerät verhält sich falsch</td></tr>
+  <tr><td><b>Körperschluss</b></td><td>aktiver Leiter mit dem <b>leitfähigen Gehäuse</b> (Körper)</td><td>Gehäuse führt Spannung → Gefahr beim Berühren</td></tr>
+  <tr><td><b>Erdschluss</b></td><td>aktiver Leiter mit <b>Erde</b> oder geerdeten Teilen</td><td>Strom fließt über das Erdreich ab, Spannungstrichter im Boden</td></tr>
+ </table></div></div>
+ <h3>Eindeutige Beispiele</h3>
+ <table><tr><th style="width:130px">Fehlerart</th><th>Beispiel aus der Praxis</th><th style="width:230px">Woran erkennst du es?</th></tr>
+  <tr><td><b>Kurzschluss</b></td><td>Beim Dübelbohren trifft der Bohrer die NYM-Leitung in der Wand und verbindet L und N.</td><td>L und N direkt verbunden, nichts dazwischen.</td></tr>
+  <tr><td><b>Leiterschluss</b></td><td>In der Schalterdose überbrückt eine abisolierte Ader den Ausschalter: Die Deckenleuchte lässt sich nicht mehr ausschalten.</td><td>Die Leuchte liegt noch im Stromkreis und begrenzt den Strom.</td></tr>
+  <tr><td><b>Körperschluss</b></td><td>In der Waschmaschine löst sich durch Vibration der Außenleiter aus der Klemme und liegt am Blechgehäuse.</td><td>Gehäuse eines Betriebsmittels führt Spannung.</td></tr>
+  <tr><td><b>Erdschluss</b></td><td>Ein Bagger beschädigt ein Erdkabel, der blanke Außenleiter liegt im feuchten Erdreich.</td><td>Verbindung zur Erde, kein Gerätegehäuse beteiligt.</td></tr></table>
+ <div class="merke"><b>Vollkommen oder unvollkommen?</b> Ist die Verbindung niederohmig (R<sub>F</sub> ≈ 0 Ω), heißt der Fehler <b>vollkommen</b>. Bleibt an der Fehlerstelle ein Übergangswiderstand R<sub>Ü</sub> (Rost, Lichtbogen, Feuchtigkeit), heißt er <b>unvollkommen</b>.</div>
+ <div class="hinweis"><b>Zum Unfall am Herd:</b> Der Außenleiter L3 hatte Verbindung zum Herdgehäuse → <b>Körperschluss</b>. Netzform im Bild: <b>TN-C-S-System</b>. Spannungen: L–L 400 V, L–N 230 V, L–PE 230 V.</div>
+ <p>Üben: Im Tab <b>🔎 Fehler-Trainer</b> bekommst du immer neue Situationen.</p>`,
+g2:()=>`
+ <p>Fließt Strom durch den Körper, kann er Muskeln verkrampfen, die Atmung lähmen, das Herz aus dem Takt bringen (<b>Herzkammerflimmern</b>) und innere wie äußere <b>Verbrennungen</b> verursachen. Dazu kommen Folgeunfälle, z. B. der Sturz von der Leiter.</p>
+ <div class="merke"><b>Die Wirkung hängt ab von:</b> Stromstärke · Einwirkdauer · Stromweg durch den Körper (über das Herz besonders gefährlich) · Stromart und Frequenz (AC/DC) · Körperwiderstand (feuchte Haut = kleiner Widerstand = größerer Strom).</div>
+ <h3>Stromwahrnehmungen bei Wechselstrom 50 Hz</h3>
+ <table style="max-width:620px"><tr><th>Wirkung</th><th>ab etwa</th></tr>
+  <tr><td>Wahrnehmung mit der Zunge</td><td>4 … 5 µA</td></tr><tr><td>Wahrnehmung mit den Fingern</td><td>1,0 … 1,5 mA</td></tr>
+  <tr><td><b>Loslassschwelle</b> – darüber kann man nicht mehr loslassen</td><td>Frauen 6 mA · Männer 9 mA (Kurve b: ca. 10 mA)</td></tr>
+  <tr><td>Verkrampfung der Atemmuskulatur</td><td>20 mA</td></tr><tr><td><b>Herzkammerflimmern</b></td><td>50 mA</td></tr><tr><td>häufig tödlich</td><td>500 mA</td></tr></table>
+ <h3>Das Diagramm: Strom und Einwirkdauer</h3>
+ <p>Schiebe den Punkt mit den Reglern. Die drei Kurven trennen die vier Wirkungsbereiche:</p>
+ <ul><li><b>Kurve a – Wahrnehmbarkeitsschwelle:</b> ab ca. 0,5 mA spürst du den Strom.</li>
+  <li><b>Kurve b – Loslassschwelle:</b> rechts davon verkrampfen die Muskeln, du kannst nicht mehr loslassen.</li>
+  <li><b>Kurve c – Flimmerschwelle:</b> rechts davon ist Herzkammerflimmern wahrscheinlich. Bei langer Einwirkung liegt sie bei ca. 40–50 mA, bei sehr kurzer (unter 0,1 s) erst bei ca. 500 mA.</li></ul>
+ <div id="viz"></div>
+ <div class="achtung"><b>Achte auf die Einwirkdauer!</b> 200 mA sind bei 50 ms „nur“ Bereich ③, bei 1 s aber Bereich ④. Darum müssen Schutzeinrichtungen <b>schnell</b> abschalten – die gestrichelte Linie zeigt die Grenzwerte eines RCD mit 30 mA.</div>
+ <h3>Wechselstrom (AC) und Gleichstrom (DC)</h3>
+ <table><tr><th></th><th>AC 50 Hz</th><th>DC</th></tr>
+  <tr><td>Wahrnehmbarkeitsschwelle</td><td>ca. 0,5 mA</td><td>ca. 2 mA</td></tr>
+  <tr><td>Loslassschwelle</td><td>ca. 10 mA</td><td>keine eindeutige Schwelle – gefährlich vor allem beim Ein- und Ausschalten</td></tr>
+  <tr><td>Flimmerschwelle</td><td>niedrig</td><td>deutlich höher (etwa das 2- bis 4-Fache)</td></tr>
+  <tr><td>max. Berührungsspannung U<sub>L</sub> Mensch</td><td><b>50 V</b></td><td><b>120 V</b></td></tr></table>
+ <p class="klein">50-Hz-Wechselstrom reizt Muskeln und Herz bei jedem Nulldurchgang neu – deshalb ist er bei gleicher Stromstärke gefährlicher als Gleichstrom. Diagramm vereinfacht nach IEC/TS 60479-1; die genauen Kurven stehen im Tabellenbuch.</p>
+ ${TB("Wirkungen des elektrischen Stroms")}`,
+g3:()=>`
+ <p>Fließt ein Körperstrom I<sub>K</sub> durch den Menschen, fällt an seinem Körperwiderstand R<sub>K</sub> eine Spannung ab: die <b>Berührungsspannung U<sub>B</sub></b> (engl. touch: U<sub>T</sub>). Das ist einfach das ohmsche Gesetz.</p>
+ <div class="merke" style="font-size:17px"><span class="formel">U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub></span> &nbsp; und umgestellt &nbsp; <span class="formel">I<sub>K</sub> = U<sub>B</sub> / R<sub>K</sub></span></div>
+ <div class="hinweis"><b>Körperwiderstand R<sub>K</sub>:</b> Er wird im Unterricht und in der Prüfung <b>immer vorgegeben</b> – mit 1 kΩ bis 1,5 kΩ (Hand–Hand oder Hand–Fuß). Du musst ihn nicht berechnen. Feuchte oder verletzte Haut senkt ihn deutlich.</div>
+ <h3>Grenzwert der Berührungsspannung U<sub>L</sub></h3>
+ <table style="max-width:520px"><tr><th></th><th>AC</th><th>DC</th></tr><tr><td>Menschen</td><td><b>50 V</b></td><td><b>120 V</b></td></tr><tr><td>Nutztiere (Landwirtschaft)</td><td><b>25 V</b></td><td><b>60 V</b></td></tr></table>
+ <p class="klein">Ist die zu erwartende Berührungsspannung größer als U<sub>L</sub>, muss eine Schutzeinrichtung rechtzeitig abschalten.</p>
+ <h3>Beispielrechnungen</h3>
+ <div class="karte" style="background:#fafafa"><b>Beispiel 1 – Warum gerade 50 V?</b><br>R<sub>K</sub> = 1 kΩ, U<sub>B</sub> = 50 V → I<sub>K</sub> = U<sub>B</sub> / R<sub>K</sub> = 50 V / 1000 Ω = <b>0,05 A = 50 mA</b>.<br>Das ist ungefähr die Flimmerschwelle bei langer Einwirkung. Oberhalb von 50 V wird es lebensgefährlich.</div>
+ <div class="karte" style="background:#fafafa"><b>Beispiel 2 – Direkt an 230 V</b><br>R<sub>K</sub> = 1 kΩ, U<sub>B</sub> = 230 V → I<sub>K</sub> = 230 V / 1000 Ω = <b>230 mA</b>.<br>Schon nach rund 0,2 s liegt man damit im Bereich ④ – Herzkammerflimmern wahrscheinlich.</div>
+ <div class="karte" style="background:#fafafa"><b>Beispiel 3 – Tabelle aus dem Skript (R<sub>K</sub> = 1,2 kΩ)</b>
+  <table style="margin-top:6px"><tr><th>Körperstrom</th><th>Einwirkdauer</th><th>Bereich</th><th>U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub></th><th>Körperreaktion</th></tr>
+  <tr><td>2 mA</td><td>200 ms</td><td>②</td><td>2 mA · 1,2 kΩ = 2,4 V</td><td>keine gefährliche Wirkung</td></tr>
+  <tr><td>0,2 mA</td><td>10 s</td><td>①</td><td>0,24 V</td><td>keine Reaktion</td></tr>
+  <tr><td>200 mA</td><td>50 ms</td><td>③</td><td>240 V</td><td>Verkrampfung, Herzrhythmusstörungen möglich</td></tr>
+  <tr><td>0,75 A</td><td>20 ms</td><td>④</td><td>900 V</td><td>Herzkammerflimmern wahrscheinlich, tödlich möglich</td></tr></table>
+  <p class="klein">Tipp: mA · kΩ = V. So sparst du dir das Umrechnen.</p></div>
+ <div class="karte" style="background:#fafafa"><b>Beispiel 4 – Kontrollrechnung zum Körperwiderstand</b> (nur zum Verständnis)<br>Bei einer Messung an einem Körpermodell fließen bei 12 V Gleichspannung 10 mA. R<sub>K</sub> = U / I = 12 V / 0,01 A = <b>1,2 kΩ</b>. Der Wert liegt im üblichen Bereich von 1 bis 1,5 kΩ – deshalb rechnen wir mit diesen festen Werten.</div>
+ <p>Üben: Tab <b>🧮 Rechentrainer</b>.</p>`,
+g4:()=>`
+ <p>Beim Berühren unterscheidet man, <b>ob das berührte Teil betriebsmäßig unter Spannung steht</b> oder nur wegen eines Fehlers.</p>
+ <div id="viz"></div>
+ <table><tr><th></th><th>Direktes Berühren</th><th>Indirektes Berühren</th></tr>
+  <tr><td>Was wird berührt?</td><td><b>aktives Teil</b>, das betriebsmäßig Spannung führt (Außenleiter, Klemme, Kontakt)</td><td><b>Körper</b> (leitfähiges Gehäuse), der nur im <b>Fehlerfall</b> Spannung führt</td></tr>
+  <tr><td>Beispiel</td><td>Beim Leuchtentausch ohne Freischalten fasst du an die blanke Ader L in der Klemme.</td><td>Die Waschmaschine hat Körperschluss, du fasst an das Gehäuse.</td></tr>
+  <tr><td>Schutz durch</td><td><b>Basisschutz</b> (Schutz gegen direktes Berühren): Isolierung, Abdeckungen, Umhüllungen, Hindernisse, Abstand</td><td><b>Fehlerschutz</b> (Schutz bei indirektem Berühren): Schutzleiter + automatische Abschaltung (LS, RCD), Schutzisolierung, Schutzkleinspannung</td></tr></table>
+ <div class="merke"><b>Zusätzlicher Schutz:</b> Ein RCD mit I<sub>ΔN</sub> ≤ 30 mA schützt auch dann, wenn Basis- und Fehlerschutz versagen – z. B. bei direktem Berühren. Pflicht u. a. für Steckdosen bis 32 A, die Laien benutzen.</div>`,
+g5:()=>`
+ <p>Zwei Kennzeichnungen begegnen dir auf jedem Typenschild. Die Einzelheiten stehen ausführlich im Tabellenbuch – hier nur das Wichtigste.</p>
+ <h3>Schutzarten – der IP-Code</h3>
+ <p><b>IP</b> = International Protection. Die <b>1. Ziffer</b> beschreibt den Schutz gegen <b>Fremdkörper und Berühren</b> (0 – 6), die <b>2. Ziffer</b> den Schutz gegen <b>Wasser</b> (0 – 9). Ein <b>X</b> heißt: nicht angegeben.</p>
+ <table style="max-width:700px"><tr><th>Beispiel</th><th>Bedeutung</th><th>typischer Einsatz</th></tr>
+  <tr><td><b>IP 20</b></td><td>Fingerschutz (≥ 12,5 mm), kein Wasserschutz</td><td>trockene Innenräume, Unterverteilung</td></tr>
+  <tr><td><b>IP 23</b></td><td>Fingerschutz, Sprühwasser bis 60° zur Senkrechten</td><td>überdachter Bereich</td></tr>
+  <tr><td><b>IP 44</b></td><td>Schutz gegen Fremdkörper ≥ 1 mm, Spritzwasser aus allen Richtungen</td><td>Außenwand, Garage</td></tr>
+  <tr><td><b>IP X4 / X5 / X6</b></td><td>Spritzwasser / Strahlwasser / starkes Strahlwasser</td><td>Badezimmer (Bereich 1 und 2 mind. IPX4)</td></tr>
+  <tr><td><b>IP 67</b></td><td>staubdicht, zeitweiliges Untertauchen</td><td>Außenbereich, Bodeneinbau</td></tr></table>
+ <h3>Schutzklassen</h3>
+ <div id="skbild"></div>
+ <table><tr><th style="width:90px">Klasse</th><th>Schutz bei indirektem Berühren durch …</th><th>Beispiele</th></tr>
+  <tr><td><b>I</b></td><td><b>Schutzleiteranschluss</b>: Gehäuse liegt am PE, im Fehlerfall schaltet die Sicherung ab</td><td>Elektroherd, Waschmaschine, Elektromotor</td></tr>
+  <tr><td><b>II</b></td><td><b>Schutzisolierung</b>: doppelte oder verstärkte Isolierung, <b>kein</b> PE-Anschluss</td><td>Haartrockner, Bohrmaschine, Küchenmaschine</td></tr>
+  <tr><td><b>III</b></td><td><b>Schutzkleinspannung</b> (SELV/PELV): höchstens 50 V AC bzw. 120 V DC</td><td>LED-Streifen 12 V, Spielzeug, Handleuchte für enge Kessel</td></tr></table>
+ ${TB("Schutzarten / Schutzklassen")}`,
+g6:()=>`
+ <p>Bevor du an einer elektrischen Anlage arbeitest – z. B. eine beschädigte Steckdose tauschst – gelten die <b>5 Sicherheitsregeln</b> nach DIN VDE 0105-100. Die Reihenfolge ist fest vorgeschrieben.</p>
+ <table><tr><th style="width:40px">Nr.</th><th style="width:330px">Regel</th><th>Was du konkret tust</th></tr>
+  <tr><td>1</td><td><b>Freischalten</b></td><td>Alle Pole des Stromkreises abschalten (LS-Schalter aus, Sicherung heraus).</td></tr>
+  <tr><td>2</td><td><b>Gegen Wiedereinschalten sichern</b></td><td>Sperrelement oder Schloss am LS, Schild „Nicht einschalten – es wird gearbeitet“, Schraubsicherung mitnehmen.</td></tr>
+  <tr><td>3</td><td><b>Spannungsfreiheit feststellen</b></td><td>Mit einem <b>zweipoligen</b> Spannungsprüfer allpolig prüfen (L–N, L–PE, N–PE). Prüfer vorher und nachher testen. Ein einpoliger Phasenprüfer ist dafür <b>nicht</b> zulässig.</td></tr>
+  <tr><td>4</td><td><b>Erden und kurzschließen</b></td><td>Erst erden, dann kurzschließen. In Niederspannungsanlagen darf darauf verzichtet werden, wenn keine Gefahr der Rückspeisung oder Spannungsübertragung besteht.</td></tr>
+  <tr><td>5</td><td><b>Benachbarte, unter Spannung stehende Teile abdecken oder abschranken</b></td><td>Isoliermatten, Abdecktücher, Absperrung.</td></tr></table>
+ <div class="merke"><b>Nach der Arbeit</b> werden die Maßnahmen in <b>umgekehrter Reihenfolge</b> aufgehoben: Abdeckung entfernen → Kurzschließung/Erdung entfernen → Sperre entfernen → Einschalten → Funktion und Schutzmaßnahmen prüfen.</div>
+ <h3>Puzzle: Bring die Regeln in die richtige Reihenfolge</h3>
+ <div id="viz"></div>`,
+g7:()=>`
+ <p>Mit einem <b>Fehlerstromkreis</b> rekonstruierst du einen Unfall: Welchen Weg nimmt der Strom bei einem Körperschluss, wie groß ist der Körperstrom und welche Berührungsspannung entsteht?</p>
+ <h3>Die Widerstände im Fehlerstromkreis</h3>
+ <table>${["ZT","RL","RF","RPE","RK","RSt","RE","RB"].map(k=>`<tr><td style="width:70px"><b>${rn(k)}</b></td><td>${RTEXT[k]}</td></tr>`).join("")}</table>
+ <h3>So gehst du vor</h3>
+ <ol class="schritt">
+  <li><b>Fehlerstelle suchen:</b> Wo hat der Außenleiter Verbindung zum Gehäuse? (Blitz im Bild)</li>
+  <li><b>Fehlerweg einzeichnen:</b> Starte am Transformator, folge L1 bis zur Fehlerstelle. Suche dann <b>jeden</b> Weg vom Gehäuse zurück zum Sternpunkt: über den Schutzleiter (falls angeschlossen) und über den Menschen, die Erde und den Betriebserder R<sub>B</sub>.</li>
+  <li><b>Ersatzschaltbild zeichnen:</b> Widerstände auf <b>einem</b> Weg → Reihe. Zwei Wege mit gleichem Anfangs- und Endpunkt → parallel.</li>
+  <li><b>R<sub>ges</sub> berechnen</b>, dann <span class="formel">I<sub>F</sub> = U<sub>0</sub> / R<sub>ges</sub></span> mit U<sub>0</sub> = 230 V.</li>
+  <li>Bei Parallelschaltung: Spannung am Parallelzweig <span class="formel">U<sub>P</sub> = I<sub>F</sub> · R<sub>P</sub></span>, dann <span class="formel">I<sub>K</sub> = U<sub>P</sub> / R<sub>Mensch</sub></span>.</li>
+  <li><span class="formel">U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub></span> und <span class="formel">U<sub>F</sub> = I<sub>K</sub> · (R<sub>K</sub> + R<sub>St</sub> bzw. R<sub>E</sub>)</span></li></ol>
+ <div class="merke"><b>Berührungsspannung U<sub>B</sub></b> = Teil der Spannung, der am Menschen abfällt. <b>Fehlerspannung U<sub>F</sub></b> = Spannung zwischen dem fehlerhaften Gehäuse und der Bezugserde (weit entfernte Erde). U<sub>B</sub> ist immer ein Teil von U<sub>F</sub>.</div>
+ <h3>Musteraufgaben aus dem Skript (2.1.8)</h3>
+ <div class="tabs" id="mtabs"></div><div id="viz"></div>`,
+g8:()=>`
+ <p>Im Tab <b>🧩 Trainer</b> findest du alle Fehlerstromkreis-Aufgaben aus Kapitel 4.2 und der Lernzielkontrolle – dazu beliebig viele Zufallsaufgaben mit anderen Geräten und Werten.</p>
+ <ol class="schritt"><li>Lies die Situation und schau dir das Bild an.</li><li>Kreuze an, welche Widerstände im Fehlerstromkreis liegen.</li><li>Zeichne den Fehlerweg und das Ersatzschaltbild auf Papier, dann vergleiche mit der Lösung.</li><li>Rechne R<sub>ges</sub>, I<sub>F</sub>, I<sub>K</sub>, U<sub>B</sub> und U<sub>F</sub>. Bei Bedarf helfen dir gestufte Hilfen.</li></ol>
+ <div class="hinweis">Werte in der angegebenen Einheit eingeben und auf die angegebenen Nachkommastellen runden (steht grau im Feld). Zwischenwerte ungerundet im Taschenrechner weiterverwenden.</div>`
+};
+
+/* ---------- Station 1: Übersichtsbild Fehlerarten ---------- */
+const FA={K:{n:"Kurzschluss",weg:[[34,40],[200,40],[200,86],[250,86],[250,70],[34,70]],t:"L und N berühren sich <b>vor</b> dem Verbraucher. Im Stromkreis liegt nur noch die Leitung – der Strom wird sehr groß, die Sicherung löst aus."},
+ L:{n:"Leiterschluss",weg:[[34,40],[200,40],[200,112],[184,112],[184,152],[200,152],[200,236],[250,236],[250,70],[34,70]],t:"Eine Ader überbrückt den Schalter. Der Heizwiderstand liegt <b>noch im Stromkreis</b> und begrenzt den Strom – das Gerät lässt sich nur nicht mehr ausschalten."},
+ Ko:{n:"Körperschluss",weg:[[34,40],[200,40],[200,112],[184,112],[184,152],[200,152],[200,176],[154,186],[154,162],[280,162],[280,100],[34,100]],t:"Der Außenleiter berührt das <b>Gehäuse</b>. Über den Schutzleiter fließt ein großer Fehlerstrom zurück – die Sicherung löst aus. Ohne PE führt das Gehäuse gefährliche Spannung."},
+ E:{n:"Erdschluss",weg:[[34,40],[430,40],[430,272],[18,272],[18,110]],t:"Der Außenleiter eines Erdkabels berührt das <b>Erdreich</b>. Der Strom fließt durch die Erde und den Betriebserder zurück zum Transformator."}};
+let FB_akt=null;
+function fehlerBild(ziel){FB_akt=null;fbZeichne(ziel);}
+function fbZeichne(ziel){
+ const f=FB_akt?FA[FB_akt]:null;
+ let g=`<svg class="szene" viewBox="0 0 470 300"><rect x="2" y="30" width="32" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="18" y="76" font-size="10" text-anchor="middle" transform="rotate(-90 18 72)">Netz</text>
+  <line x1="34" y1="40" x2="460" y2="40" stroke="#000" stroke-width="2"/><text x="444" y="34" font-size="12">L</text>
+  <line x1="34" y1="70" x2="460" y2="70" stroke="#000" stroke-width="2"/><text x="444" y="64" font-size="12">N</text>
+  <line x1="34" y1="100" x2="460" y2="100" stroke="#2e7d32" stroke-width="2" stroke-dasharray="12 4 3 4"/><text x="440" y="94" font-size="12" fill="#2e7d32">PE</text>
+  <line x1="18" y1="110" x2="18" y2="272" stroke="#000" stroke-width="2"/>${RV(18,190,"",0)}<text x="30" y="194" font-size="12">${sz("R","B")}</text>
+  <rect x="60" y="34" width="34" height="12" fill="#fff" stroke="#000" stroke-width="2"/><line x1="60" y1="40" x2="94" y2="40" stroke="#000"/>
+  <circle cx="200" cy="40" r="3"/><line x1="200" y1="40" x2="200" y2="120" stroke="#000" stroke-width="2"/><line x1="200" y1="120" x2="214" y2="146" stroke="#000" stroke-width="2"/><line x1="200" y1="150" x2="200" y2="196" stroke="#000" stroke-width="2"/><text x="218" y="138" font-size="11">Schalter</text>
+  <rect x="150" y="162" width="130" height="98" fill="#eceff1" stroke="#455a64" stroke-width="3"/><text x="215" y="294" font-size="11" text-anchor="middle" fill="#455a64">Heizgerät mit Metallgehäuse</text>
+  ${RV(200,214,"",0)}<line x1="200" y1="232" x2="200" y2="236" stroke="#000" stroke-width="2"/><line x1="200" y1="236" x2="250" y2="236" stroke="#000" stroke-width="2"/><circle cx="250" cy="70" r="3"/><line x1="250" y1="70" x2="250" y2="236" stroke="#000" stroke-width="2"/>
+  <circle cx="280" cy="100" r="3"/><line x1="280" y1="100" x2="280" y2="162" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="430" cy="40" r="3"/><line x1="430" y1="40" x2="430" y2="262" stroke="#000" stroke-width="5" opacity=".5"/><text x="424" y="200" font-size="11" text-anchor="end">Erdkabel</text>
+  ${BODEN(2,465,272)}`;
+ const mark=(k,svg)=>`<g opacity="${!FB_akt||FB_akt===k?1:.25}">${svg}</g>`;
+ g+=mark("K",BLITZ(203,86,247,86))+mark("L",`<path d="M200 112 Q178 132 200 152" fill="none" stroke="#C62828" stroke-width="3"/>`)+mark("Ko",BLITZ(198,176,153,186))+mark("E",BLITZ(430,250,430,272));
+ if(f) g+=FLUSS(f.weg);
+ g+=`</svg>`;
+ $("#"+ziel).innerHTML=`<p class="klein">Klicke auf eine Fehlerart – der Fehlerstrom wird rot eingezeichnet.</p>
+  <div class="regler">${Object.keys(FA).map(k=>`<button class="btn ${FB_akt===k?'':'zweit'} klein" style="${FB_akt===k?'color:#fff':''}" onclick="FB_akt='${k}';fbZeichne('${ziel}')">${FA[k].n}</button>`).join("")}</div>${g}
+  ${f?`<div class="feedback ok"><b>${f.n}:</b> ${f.t}</div>`:""}`;
+}
+
+/* ---------- Fehler-Trainer (immer neue Situationen) ---------- */
+const FT_FAELLE=[
+ ["Beim Dübelbohren trifft der Bohrer die Zuleitung einer Steckdose und verbindet L und N.","Kurzschluss","L und N sind direkt verbunden, kein Verbraucher dazwischen."],
+ ["Eine Verlängerungsleitung wird in der Tür eingeklemmt. Die blanken Adern L und N berühren sich.","Kurzschluss","Direkte Verbindung zweier aktiver Leiter ohne Verbraucher."],
+ ["Am Motor fehlt die Zugentlastung. Beim Ziehen an der Leitung berühren sich L1 und L2 in der Klemmdose.","Kurzschluss","Zwei Außenleiter direkt verbunden."],
+ ["Im Verteiler fällt eine Metallschraube zwischen die Schienen L1 und L2.","Kurzschluss","Direkte Verbindung zweier Außenleiter."],
+ ["In der Schalterdose überbrückt eine abisolierte Ader den Ausschalter. Die Deckenleuchte brennt dauernd.","Leiterschluss","Die Leuchte liegt noch im Stromkreis und begrenzt den Strom."],
+ ["Im Heizlüfter überbrückt eine lose Schraube einen Teil der Heizwendel. Das Gerät wird heißer, die Sicherung hält.","Leiterschluss","Ein Teil des Nutzwiderstands bleibt im Stromkreis."],
+ ["In einer Lichterkette (Reihenschaltung) überbrückt Wasser eine Fassung. Die übrigen Lämpchen leuchten heller.","Leiterschluss","Die restlichen Lämpchen begrenzen weiter den Strom."],
+ ["In der Waschmaschine scheuert eine Ader am Blechrahmen durch. Das Gehäuse führt Spannung.","Körperschluss","Verbindung Außenleiter – leitfähiges Gehäuse."],
+ ["Bei einer Stehleuchte aus Metall wird der Außenleiter unter der Fußplatte gequetscht und berührt das Metall.","Körperschluss","Das Gehäuse der Leuchte führt Spannung."],
+ ["Am Elektroherd liegt ein abgerissener Außenleiter am Herdgehäuse an.","Körperschluss","Wie beim Unfall im Einstieg: Gehäuse unter Spannung."],
+ ["Ein Bagger beschädigt ein Erdkabel NYY. Der Außenleiter liegt blank im feuchten Erdreich.","Erdschluss","Verbindung Außenleiter – Erde."],
+ ["Bei der Deckenmontage wird der Außenleiter gequetscht und berührt den Baustahl der Betondecke.","Erdschluss","Der Baustahl ist mit der Erde verbunden – kein Gerätegehäuse beteiligt."],
+ ["Ein Mähroboter zerschneidet ein Gartenkabel, der blanke Außenleiter liegt im nassen Rasen.","Erdschluss","Verbindung Außenleiter – Erdreich."]
+];
+let FT=null;
+function fehlerTrainer(ziel){
+ FT={f:wahl(FT_FAELLE),ziel,fertig:false};
+ const st=stand.trainer.ft||{r:0,n:0,serie:0};
+ $("#"+ziel).innerHTML=`<h3>🔎 Fehler-Trainer</h3><p class="klein">Welche Fehlerart liegt vor? Begründe im Kopf, bevor du klickst.</p>
+  <div class="frage">${FT.f[0]}</div>
+  <div class="regler">${["Kurzschluss","Leiterschluss","Körperschluss","Erdschluss"].map(n=>`<button class="btn zweit" onclick="ftWahl(this,'${n}')">${n}</button>`).join("")}</div>
+  <div id="ftfb"></div><p><button class="btn" onclick="fehlerTrainer('${ziel}')">Neue Situation ↻</button></p>
+  <p class="klein">Richtig: ${st.r} von ${st.n} · Serie: ${st.serie} ${st.serie>=5?'🏅':''}</p>`;
+}
+function ftWahl(b,n){ if(FT.fertig)return; FT.fertig=true; const ok=n===FT.f[1];
+ const st=stand.trainer.ft||{r:0,n:0,serie:0}; st.n++; if(ok){st.r++;st.serie++;}else st.serie=0; stand.trainer.ft=st; sichern();
+ b.style.background=ok?"var(--gruen)":"var(--rot)"; b.style.color="#fff";
+ $("#ftfb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Leider falsch – es ist ein '+FT.f[1]+'.'}</b> ${FT.f[2]}</div>`;}
+
+/* ---------- Station 2: Wirkungsbereiche ---------- */
+const KB=[[200,10],[10,2000],[10,10000]], KC=[[500,10],[500,100],[50,1000],[40,10000]];
+const WX=i=>60+(Math.log10(i)+1)*96, WY=t=>330-(Math.log10(t)-1)*103.33;
+function grenze(p,t){const lt=Math.log10(t);for(let k=0;k<p.length-1;k++){const a=Math.log10(p[k][1]),b=Math.log10(p[k+1][1]);if(lt>=a&&lt<=b){const f=(lt-a)/(b-a);return Math.pow(10,Math.log10(p[k][0])+f*(Math.log10(p[k+1][0])-Math.log10(p[k][0])));}}return p[p.length-1][0];}
+function bereich(i,t){if(i<0.5)return 1;if(i<grenze(KB,t))return 2;if(i<grenze(KC,t))return 3;return 4;}
+const BER=[null,["①","keine Reaktion des Körpers – meist nicht spürbar","#e3f2fd"],["②","spürbar, meist keine gefährliche Wirkung","#e8f5e9"],["③","Muskelverkrampfung, Loslassen unmöglich, Atemprobleme, Herzrhythmusstörungen – Gefahr!","#fff3e0"],["④","Herzkammerflimmern wahrscheinlich – lebensgefährlich","#ffebee"]];
+let WE={li:0.301,lt:2.301};
+function wirkExplorer(ziel){WE.ziel=ziel;
+ $("#"+ziel).innerHTML=`<div class="zwei"><div id="wesvg"></div><div>
+  <div class="regler"><label>Körperstrom <input type="range" min="-1" max="3.7" step="0.01" value="${WE.li}" oninput="WE.li=+this.value;weZ()"></label>
+  <label>Einwirkdauer <input type="range" min="1" max="4" step="0.01" value="${WE.lt}" oninput="WE.lt=+this.value;weZ()"></label></div>
+  <p class="klein">Fälle aus der Skript-Tabelle:</p><div class="regler">${[[2,200],[0.2,10000],[200,50],[750,20]].map(([i,t])=>`<button class="btn zweit klein" onclick="WE.li=Math.log10(${i});WE.lt=Math.log10(${t});wirkExplorer('${ziel}')">${de(i)} mA / ${t>=1000?de(t/1000)+' s':t+' ms'}</button>`).join("")}</div>
+  <div id="weanz"></div></div></div>`; weZ();}
+function weZ(){
+ const i=Math.pow(10,WE.li),t=Math.pow(10,WE.lt),b=bereich(i,t),P=p=>p.map(q=>WX(q[0])+","+WY(q[1])).join(" ");
+ let g=`<svg class="szene" viewBox="0 0 560 380">
+  <polygon points="${WX(0.1)},${WY(10)} ${WX(0.5)},${WY(10)} ${WX(0.5)},${WY(10000)} ${WX(0.1)},${WY(10000)}" fill="${BER[1][2]}"/>
+  <polygon points="${WX(0.5)},${WY(10)} ${P(KB)} ${WX(0.5)},${WY(10000)}" fill="${BER[2][2]}"/>
+  <polygon points="${P(KB)} ${P(KC.slice().reverse())}" fill="${BER[3][2]}"/>
+  <polygon points="${P(KC)} ${WX(10000)},${WY(10000)} ${WX(10000)},${WY(10)}" fill="${BER[4][2]}"/>`;
+ [0.1,1,10,100,1000,10000].forEach(v=>{g+=`<line x1="${WX(v)}" y1="${WY(10)}" x2="${WX(v)}" y2="${WY(10000)}" stroke="#bbb"/><text x="${WX(v)}" y="348" font-size="11" text-anchor="middle">${de(v)}</text>`;});
+ [10,100,1000,10000].forEach(v=>{g+=`<line x1="${WX(0.1)}" y1="${WY(v)}" x2="${WX(10000)}" y2="${WY(v)}" stroke="#bbb"/><text x="54" y="${WY(v)+4}" font-size="11" text-anchor="end">${de(v)}</text>`;});
+ g+=`<line x1="${WX(0.5)}" y1="${WY(10)}" x2="${WX(0.5)}" y2="${WY(10000)}" stroke="#000" stroke-width="2.5"/><polyline points="${P(KB)}" fill="none" stroke="#000" stroke-width="2.5"/><polyline points="${P(KC)}" fill="none" stroke="#000" stroke-width="2.5"/>
+  <polyline points="${WX(30)},${WY(10000)} ${WX(30)},${WY(300)} ${WX(150)},${WY(300)} ${WX(150)},${WY(40)} ${WX(10000)},${WY(40)}" fill="none" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="${WX(0.5)+3}" y="14" font-size="12" font-weight="bold">a</text><text x="${WX(10)+3}" y="14" font-size="12" font-weight="bold">b</text><text x="${WX(40)+3}" y="14" font-size="12" font-weight="bold">c</text>
+  <text x="${WX(0.18)}" y="${WY(300)}" font-size="20">①</text><text x="${WX(2)}" y="${WY(300)}" font-size="20">②</text><text x="${WX(14)}" y="${WY(5000)}" font-size="20">③</text><text x="${WX(900)}" y="${WY(1500)}" font-size="20">④</text>
+  <text x="${WX(170)}" y="${WY(52)}" font-size="10" fill="#7b1fa2">RCD 30 mA</text>
+  <text x="300" y="368" font-size="12" text-anchor="middle">Körperstrom I in mA (logarithmisch)</text><text x="14" y="180" font-size="12" text-anchor="middle" transform="rotate(-90 14 180)">Einwirkdauer t in ms</text>
+  <circle cx="${WX(i)}" cy="${WY(t)}" r="8" fill="#C62828" stroke="#fff" stroke-width="2"/></svg>`;
+ $("#wesvg").innerHTML=g;
+ const ib=i<1?de(i,2)+" mA":de(i,0)+" mA", tt=t<1000?de(t,0)+" ms":de(t/1000,1)+" s";
+ $("#weanz").innerHTML=`<div class="anzeige"><div>Körperstrom<br><b>${ib}</b></div><div>Einwirkdauer<br><b>${tt}</b></div><div>U<sub>B</sub> bei R<sub>K</sub> = 1 kΩ<br><b>${de(i,i<1?3:1)} V</b></div></div>
+  <div class="feedback ${b>=3?'nein':'ok'}" style="background:${BER[b][2]}"><b>Bereich ${BER[b][0]}:</b> ${BER[b][1]}</div>`;
+}
+
+/* ---------- Station 3: Rechentrainer U_B ---------- */
+let TR=null;
+const UB_AUFG={
+ ub:()=>{const i=wahl([5,10,20,25,30,40,50,80,120,150,200]),r=wahl([1000,1200,1300,1500]);return {text:`Durch einen Menschen (R<sub>K</sub> = ${ohm(r)}) fließt ein Körperstrom von ${i} mA. Berechne die Berührungsspannung U<sub>B</sub>.`,l:i/1000*r,einheit:"V",nk:1,hilfen:["Formel: U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub>","mA · kΩ = V – oder rechne in A und Ω."],loes:`U<sub>B</sub> = ${i} mA · ${ohm(r)} = ${fx(i/1000*r,1)} V ${i/1000*r>50?"→ größer als U<sub>L</sub> = 50 V!":"→ unter U<sub>L</sub> = 50 V"}`};},
+ ik:()=>{const u=wahl([24,42,50,60,100,120,160,230]),r=wahl([1000,1200,1300,1500]);return {text:`Ein Mensch (R<sub>K</sub> = ${ohm(r)}) berührt ein Teil, an ihm liegt eine Berührungsspannung von ${u} V an. Berechne den Körperstrom I<sub>K</sub> in mA.`,l:u/r*1000,einheit:"mA",nk:1,hilfen:["Formel umstellen: I<sub>K</sub> = U<sub>B</sub> / R<sub>K</sub>","V / kΩ = mA"],loes:`I<sub>K</sub> = ${u} V / ${ohm(r)} = ${fx(u/r*1000,1)} mA`};},
+ ul:()=>{const r=wahl([1000,1200,1300,1500]),dc=Math.random()<0.5,u=dc?120:50;return {text:`Welcher Körperstrom fließt höchstens, wenn die maximal zulässige Berührungsspannung U<sub>L</sub> bei <b>${dc?"Gleichspannung (DC)":"Wechselspannung (AC)"}</b> anliegt? R<sub>K</sub> = ${ohm(r)}. Ergebnis in mA.`,l:u/r*1000,einheit:"mA",nk:1,hilfen:[`U<sub>L</sub> für Menschen: 50 V AC, 120 V DC`,"I<sub>K</sub> = U<sub>L</sub> / R<sub>K</sub>"],loes:`I<sub>K</sub> = ${u} V / ${ohm(r)} = ${fx(u/r*1000,1)} mA`};},
+ rk:()=>{const r=wahl([1000,1100,1200,1250,1400,1500]),i=wahl([5,8,10,12]),u=i/1000*r;return {text:`Kontrollrechnung: An einem Körpermodell misst du bei ${de(u,1)} V einen Strom von ${i} mA. Berechne den Körperwiderstand R<sub>K</sub> in Ω. Liegt er im üblichen Bereich?`,l:r,einheit:"Ω",nk:0,hilfen:["R<sub>K</sub> = U / I",`mA in A umrechnen: ${i} mA = ${de(i/1000,3)} A`],loes:`R<sub>K</sub> = ${de(u,1)} V / ${de(i/1000,3)} A = ${de(r,0)} Ω → im Bereich 1 kΩ … 1,5 kΩ ✓`};}
+};
+function ubTrainer(ziel){
+ const typ=Math.random()<0.12?"rk":wahl(["ub","ub","ik","ik","ul"]);
+ const a=UB_AUFG[typ](); TR=Object.assign({id:"ub",ziel,geprueft:false,h:0},a);
+ const st=stand.trainer.ub||{r:0,n:0,serie:0};
+ $("#"+ziel).innerHTML=`<h3>🧮 Rechentrainer: Berührungsspannung und Körperstrom</h3>
+  <p class="klein">Immer neue Zahlen. Formel – Einsetzen – Ergebnis mit Einheit.</p>
+  <div class="frage">${TR.text}</div><p class="klein"><b>Ergebnis auf ${nkText(TR.nk)} runden.</b></p><input type="text" inputmode="decimal" autocomplete="off" id="treing" style="width:190px" placeholder="${nkText(TR.nk)}"> ${TR.einheit}
+  <div id="thilfe"></div>
+  <p><button class="btn" onclick="trainerPruefen()">Prüfen</button> <button class="btn zweit" id="hbtn" onclick="trainerHilfe()">💡 Hilfe 1 von ${TR.hilfen.length}</button> <button class="btn zweit" onclick="ubTrainer('${ziel}')">Neue Aufgabe ↻</button></p>
+  <div id="tfb"></div><p class="klein">Richtig: ${st.r} von ${st.n} · Serie: ${st.serie} ${st.serie>=5?'🏅':''}</p>`;
+}
+function trainerHilfe(){ TR.h=(TR.h||0)+1; $("#thilfe").innerHTML=TR.hilfen.slice(0,TR.h).map(x=>`<div class="hinweis" style="margin:6px 0">💡 ${x}</div>`).join("");
+ const b=$("#hbtn"); if(TR.h>=TR.hilfen.length)b.style.display="none"; else b.textContent=`💡 Hilfe ${TR.h+1} von ${TR.hilfen.length}`;}
+function trainerPruefen(){ if(TR.geprueft)return; const v=zahl($("#treing").value); if(isNaN(v))return;
+ const ok=gerundetOk(v,TR.l,TR.nk); TR.geprueft=true;
+ const st=stand.trainer[TR.id]||{r:0,n:0,serie:0}; st.n++; if(ok){st.r++;st.serie++;}else st.serie=0; stand.trainer[TR.id]=st; sichern();
+ $("#treing").className=ok?"ok":"nein"; $("#tfb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> ${TR.loes}</div>`;}
+
+/* ---------- Station 4: Berührarten ---------- */
+let BR=null;
+function beruehrBild(ziel){BR={ziel,zeig:false};brZ();}
+function brZ(){
+ let g=`<svg class="szene" viewBox="0 0 640 300">
+  <text x="150" y="20" font-size="15" font-weight="bold" text-anchor="middle">direktes Berühren</text><text x="480" y="20" font-size="15" font-weight="bold" text-anchor="middle">indirektes Berühren</text>
+  <line x1="320" y1="30" x2="320" y2="290" stroke="#dadce0" stroke-width="2"/>
+  <line x1="10" y1="45" x2="300" y2="45" stroke="#000" stroke-width="2"/><text x="14" y="40" font-size="12">L</text>
+  <line x1="200" y1="45" x2="200" y2="95" stroke="#000" stroke-width="2"/><rect x="180" y="95" width="40" height="26" fill="none" stroke="#9e9e9e" stroke-dasharray="4 3"/><circle cx="200" cy="108" r="4" fill="#C62828"/><text x="226" y="112" font-size="11">offene Klemme</text>
+  ${mensch(150,125,[[198,110],[120,175]])}${BODEN(10,300,250)}
+  <line x1="340" y1="45" x2="630" y2="45" stroke="#000" stroke-width="2"/><text x="344" y="40" font-size="12">L</text>
+  <line x1="340" y1="68" x2="630" y2="68" stroke="#2e7d32" stroke-width="2" stroke-dasharray="12 4 3 4"/><text x="344" y="63" font-size="12" fill="#2e7d32">PE</text>
+  <line x1="430" y1="45" x2="430" y2="170" stroke="#000" stroke-width="2"/><rect x="400" y="160" width="80" height="90" rx="4" fill="#eceff1" stroke="#455a64" stroke-width="4"/><text x="440" y="232" font-size="10" text-anchor="middle">Waschmaschine</text>
+  ${BLITZ(430,172,402,188)}<line x1="470" y1="68" x2="470" y2="120" stroke="#2e7d32" stroke-width="2"/><text x="466" y="140" font-size="20" fill="#C62828">✕</text><text x="462" y="112" font-size="10" fill="#C62828" text-anchor="end">PE unterbrochen</text>
+  ${mensch(545,125,[[482,190],[575,175]])}${BODEN(330,630,250)}`;
+ if(BR.zeig){ g+=FLUSS([[20,45],[200,45],[200,108],[150,155],[150,200],[150,250],[20,250]])+FLUSS([[350,45],[430,45],[430,172],[402,188],[482,190],[545,155],[545,250],[350,250]]); }
+ g+=`</svg>`;
+ $("#"+BR.ziel).innerHTML=`<p><button class="btn ${BR.zeig?'zweit':''}" onclick="BR.zeig=!BR.zeig;brZ()">${BR.zeig?'Stromweg ausblenden':'Stromweg einzeichnen'}</button></p>${g}
+  ${BR.zeig?`<div class="feedback ok">Links fasst der Monteur an den <b>Außenleiter selbst</b> – das Teil steht immer unter Spannung. Rechts ist das Gehäuse nur wegen des <b>Körperschlusses</b> (und des fehlenden Schutzleiters) unter Spannung. In beiden Fällen fließt der Strom über den Körper zur Erde und zurück zum Transformator.</div>`:""}`;
+}
+function skBild(){ return `<svg class="szene" viewBox="0 0 520 110" style="max-width:520px">
+ <circle cx="80" cy="50" r="30" fill="none" stroke="#000" stroke-width="3"/><line x1="80" y1="28" x2="80" y2="52" stroke="#000" stroke-width="3"/><line x1="64" y1="52" x2="96" y2="52" stroke="#000" stroke-width="3"/><line x1="69" y1="60" x2="91" y2="60" stroke="#000" stroke-width="3"/><line x1="74" y1="68" x2="86" y2="68" stroke="#000" stroke-width="3"/><text x="80" y="103" text-anchor="middle" font-size="13">Schutzklasse I</text>
+ <rect x="228" y="18" width="64" height="64" fill="none" stroke="#000" stroke-width="3"/><rect x="243" y="33" width="34" height="34" fill="none" stroke="#000" stroke-width="3"/><text x="260" y="103" text-anchor="middle" font-size="13">Schutzklasse II</text>
+ <polygon points="440,14 476,50 440,86 404,50" fill="none" stroke="#000" stroke-width="3"/><text x="440" y="57" text-anchor="middle" font-size="18" font-family="Times New Roman" font-weight="bold">III</text><text x="440" y="103" text-anchor="middle" font-size="13">Schutzklasse III</text></svg>`;}
+
+/* ---------- Station 6: Puzzle 5 Sicherheitsregeln ---------- */
+const REGELN=["Freischalten","Gegen Wiedereinschalten sichern","Spannungsfreiheit feststellen","Erden und kurzschließen","Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"];
+let RP=null;
+function regelPuzzle(ziel){RP={ziel,reihe:mischen(REGELN.map((_,i)=>i)),fertig:[],msg:""};rpZ();}
+function rpZ(){
+ $("#"+RP.ziel).innerHTML=`<p class="klein">Klicke die Regeln in der richtigen Reihenfolge an.</p>
+  <div class="regler">${RP.reihe.filter(i=>!RP.fertig.includes(i)).map(i=>`<button class="btn zweit" onclick="rpKlick(${i})">${REGELN[i]}</button>`).join("")}</div>
+  <ol>${RP.fertig.map(i=>`<li style="color:var(--gruen)"><b>${REGELN[i]}</b></li>`).join("")}</ol>${RP.msg}
+  ${RP.fertig.length===5?`<div class="feedback ok">🎉 Perfekt! Merksatz: <b>F</b>rei – <b>S</b>ichern – <b>F</b>eststellen – <b>E</b>rden – <b>A</b>bdecken.</div><button class="btn zweit klein" onclick="regelPuzzle('${RP.ziel}')">Nochmal mischen</button>`:""}`;}
+function rpKlick(i){ if(i===RP.fertig.length){RP.fertig.push(i);RP.msg="";} else RP.msg=`<div class="feedback nein">„${REGELN[i]}“ ist Regel ${i+1} – welche Regel kommt vorher?</div>`; rpZ();}
+
+/* ---------- Station 7: Musteraufgaben mit Schritt-Animation ---------- */
+let MU={i:0,schritt:0,esb:false,rech:false};
+function musterInit(){MU={i:0,schritt:0,esb:false,rech:false};muZ();}
+function muZ(){
+ const S=FS_SKRIPT[MU.i], txt=wegTexte(S), n=txt.length; MU.schritt=Math.min(MU.schritt,n);
+ $("#mtabs").innerHTML=[0,1].map(k=>`<button class="${MU.i===k?'aktiv':''}" onclick="MU={i:${k},schritt:0,esb:false,rech:false};muZ()">Aufgabe ${k+1}${k?" (mit Schutzleiter)":" (ohne Schutzleiter)"}</button>`).join("");
+ $("#viz").innerHTML=`<div class="merke">${S.text}</div>
+  ${szene(S,{weg:MU.schritt})}
+  <p><b>Fehlerweg einzeichnen – Schritt ${MU.schritt} von ${n}</b></p>
+  ${txt.slice(0,MU.schritt).map((t,k)=>`<div class="hinweis" style="margin:4px 0">${k+1}. ${t}</div>`).join("")}
+  <p>${MU.schritt<n?`<button class="btn" onclick="MU.schritt++;muZ()">Nächster Schritt ▶</button>`:""} ${MU.schritt?`<button class="btn zweit" onclick="MU.schritt=0;muZ()">↺ Von vorn</button>`:""}</p>
+  ${MU.schritt===n?`<h3>Ersatzschaltbild</h3><p class="klein">Zeichne es zuerst selbst auf Papier, dann vergleiche.</p><button class="btn ${MU.esb?'zweit':''}" onclick="MU.esb=!MU.esb;muZ()">${MU.esb?'ausblenden':'Ersatzschaltbild zeigen'}</button>${MU.esb?esb(S):""}
+   <h3>Berechnung</h3><button class="btn ${MU.rech?'zweit':''}" onclick="MU.rech=!MU.rech;muZ()">${MU.rech?'ausblenden':'Rechenweg zeigen'}</button>${MU.rech?loesungsweg(S):""}`:""}`;
+}
+
+/* ---------- Rundung prüfen ---------- */
+function nkText(d){return d===0?"ganze Zahl":d===1?"1 Nachkommastelle":d+" Nachkommastellen";}
+function gerundetOk(v,l,d){const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}  /* ±1 in der letzten Stelle wegen Rundung der Zwischenwerte */
+
+/* ---------- Station 8: Fehlerstromkreis-Trainer ---------- */
+let FST=null;
+function fsTrainer(ziel,idx){
+ if(idx===undefined) idx=FST?FST.idx:0;
+ const S= idx==="z" ? fsZufall() : FS_SKRIPT[idx];
+ FST={ziel,idx,S,r:rechne(S),h:0,weg:0,esb:false,cb:false,geprueft:false};
+ fsZ();
+}
+function fsZ(){
+ const S=FST.S,r=FST.r,par=parallel(S.typ),wn=wname(S);
+ const kand=["ZT","RL","RF","RN","RPE","RK","RSt","RE","RB"];
+ const drin=k=>({ZT:true,RL:true,RF:S.w.RF>0,RN:false,RPE:par,RK:true,RSt:amBoden(S.typ)&&S.w.Rw>0,RE:!amBoden(S.typ),RB:true})[k];
+ const name=k=>k==="RE"&&S.rwName?fz(S.rwName[0],S.rwName[1]):(k==="RF"&&S.rfName?fz(S.rfName[0],S.rfName[1]):rn(k));
+ const felder=par?[["RG","R<sub>ges</sub>","Ω",r.RG,NK.RGp],["IF","I<sub>F</sub>","A",r.IF,NK.IFp],["UP","U<sub>P</sub>","V",r.UP,NK.UP],["IK","I<sub>K</sub>","mA",r.IK*1000,NK.IK],["UB","U<sub>B</sub>","V",r.UB,NK.UB],["UF","U<sub>F</sub>","V",r.UF,NK.UF]]
+   :[["RG","R<sub>ges</sub>","Ω",r.RG,NK.RGs],["IF","I<sub>F</sub> = I<sub>K</sub>","mA",r.IF*1000,NK.IFs],["UB","U<sub>B</sub>","V",r.UB,NK.UB],["UF","U<sub>F</sub>","V",r.UF,NK.UF]];
+ FST.felder=felder;
+ const hilfen=[
+  `Fehlerweg: ${wegTexte(S).join(" ")}`,
+  par?`R<sub>P</sub> = R<sub>PE</sub> · R<sub>Mensch</sub> / (R<sub>PE</sub> + R<sub>Mensch</sub>) mit R<sub>Mensch</sub> = R<sub>K</sub> + ${fz(wn[0],wn[1])} + R<sub>B</sub>. Dann R<sub>ges</sub> = Z<sub>T</sub> + R<sub>L</sub>${S.w.RF>0?" + R<sub>F</sub>":""} + R<sub>P</sub>.`:`Alles in Reihe: R<sub>ges</sub> = Summe aller Widerstände im Fehlerweg.`,
+  `I<sub>F</sub> = U<sub>0</sub> / R<sub>ges</sub> mit U<sub>0</sub> = 230 V.`+(par?" U<sub>P</sub> = I<sub>F</sub> · R<sub>P</sub>; I<sub>K</sub> = U<sub>P</sub> / R<sub>Mensch</sub>.":""),
+  `U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub>; U<sub>F</sub> = I<sub>K</sub> · (R<sub>K</sub> + ${fz(wn[0],wn[1])}).`];
+ FST.hilfen=hilfen;
+ const sel=`<select onchange="fsTrainer('${FST.ziel}',this.value==='z'?'z':+this.value)">${FS_SKRIPT.map((a,k)=>`<option value="${k}" ${FST.idx===k?'selected':''}>${a.titel}</option>`).join("")}<option value="z" ${FST.idx==="z"?'selected':''}>🎲 Zufallsaufgabe</option></select>`;
+ const st=stand.trainer.fs||{r:0,n:0,serie:0};
+ $("#"+FST.ziel).innerHTML=`<h3>🧩 Fehlerstromkreis-Trainer</h3><p>Aufgabe: ${sel} ${FST.idx==="z"?`<button class="btn zweit klein" onclick="fsTrainer('${FST.ziel}','z')">Neue Zufallsaufgabe ↻</button>`:""}</p>
+  <div class="merke"><b>${S.titel}:</b> ${S.text} Netzspannung 400/230 V.</div>
+  ${szene(S,{weg:FST.weg})}
+  <h3>1. Welche Widerstände liegen im Fehlerstromkreis?</h3>
+  <div class="regler">${kand.map(k=>`<label><input type="checkbox" id="cb_${k}" ${FST.cb?'disabled':''}><span>${name(k)}</span></label>`).join("")}</div>
+  <button class="btn klein" onclick="fsCheck()">Prüfen</button> <span id="cbfb"></span>
+  <h3>2. Fehlerweg und Ersatzschaltbild</h3>
+  <p><button class="btn zweit" onclick="FST.weg=FST.weg?0:9;fsZ()">${FST.weg?'Fehlerweg ausblenden':'Fehlerweg einzeichnen'}</button> <button class="btn zweit" onclick="FST.esb=!FST.esb;fsZ()">${FST.esb?'Ersatzschaltbild ausblenden':'Ersatzschaltbild zeigen'}</button></p>
+  ${FST.esb?esb(S):""}
+  <h3>3. Berechnen</h3>
+  <p class="klein">Runde jedes Ergebnis auf die angegebenen Nachkommastellen (grau im Feld). Zwischenwerte ungerundet im Taschenrechner weiterverwenden.</p>
+  <table class="ozfeld" style="width:auto">${felder.map(f=>`<tr><td>${f[1]} =</td><td><input type="text" inputmode="decimal" autocomplete="off" id="fs_${f[0]}" style="width:190px" placeholder="${nkText(f[4])}"> ${f[2]} <span class="klein">(${nkText(f[4])})</span></td><td id="fsr_${f[0]}"></td></tr>`).join("")}</table>
+  <div id="fshilfe"></div>
+  <p><button class="btn" onclick="fsPruefen()">Prüfen</button> <button class="btn zweit" id="fshbtn" onclick="fsHilfe()">💡 Hilfe 1 von ${hilfen.length}</button> <button class="btn zweit" onclick="$('#fsloes').innerHTML=loesungsweg(FST.S)">Lösungsweg anzeigen</button></p>
+  <div id="fsfb"></div><div id="fsloes"></div>
+  <p class="klein">Vollständig richtig gelöst: ${st.r} von ${st.n} · Serie: ${st.serie} ${st.serie>=3?'🏅':''}</p>`;
+ if(FST.cb) fsCheck(true);
+}
+function fsCheck(still){
+ const S=FST.S,par=parallel(S.typ);
+ const soll={ZT:true,RL:true,RF:S.w.RF>0,RN:false,RPE:par,RK:true,RSt:amBoden(S.typ)&&S.w.Rw>0,RE:!amBoden(S.typ),RB:true};
+ if(!still){ let ok=true; Object.keys(soll).forEach(k=>{const c=$("#cb_"+k); if(c.checked!==soll[k])ok=false;}); FST.cbOk=ok; }
+ Object.keys(soll).forEach(k=>{const c=$("#cb_"+k); if(still)c.checked=soll[k]; c.parentElement.style.color=soll[k]?"var(--gruen)":"#9e9e9e"; c.parentElement.style.fontWeight=soll[k]?"bold":"normal";});
+ FST.cb=true;
+ $("#cbfb").innerHTML=FST.cbOk?`<span style="color:var(--gruen)">✓ Richtig!</span>`:`<span style="color:var(--rot)">Nicht ganz – grün markiert sind die richtigen. ${!par?"Ohne Schutzleiter gibt es keinen Rückweg über R<sub>PE</sub>.":""} R<sub>N</sub> gehört nie dazu: Der Neutralleiter ist beim Körperschluss nicht im Fehlerweg.</span>`;
+}
+function fsHilfe(){FST.h++;$("#fshilfe").innerHTML=FST.hilfen.slice(0,FST.h).map(x=>`<div class="hinweis" style="margin:6px 0">💡 ${x}</div>`).join("");
+ const b=$("#fshbtn"); if(FST.h>=FST.hilfen.length)b.style.display="none"; else b.textContent=`💡 Hilfe ${FST.h+1} von ${FST.hilfen.length}`;}
+function fsPruefen(){
+ let alle=true,leer=false;
+ FST.felder.forEach(f=>{const e=$("#fs_"+f[0]),v=zahl(e.value);if(isNaN(v)){leer=true;alle=false;e.className="";return;}
+  const ok=gerundetOk(v,f[3],f[4]); e.className=ok?"ok":"nein"; if(!ok)alle=false;
+  $("#fsr_"+f[0]).innerHTML=ok?"✓":"";});
+ if(!FST.geprueft&&!leer){FST.geprueft=true;const st=stand.trainer.fs||{r:0,n:0,serie:0};st.n++;if(alle){st.r++;st.serie++;}else st.serie=0;stand.trainer.fs=st;sichern();}
+ $("#fsfb").innerHTML=leer?`<div class="hinweis">Fülle alle Felder aus (Zahl ohne Einheit).</div>`:(alle?`<div class="feedback ok"><b>Alles richtig!</b> ${FST.r.UB>50?`Die Berührungsspannung von ${de(FST.r.UB,1)} V liegt über U<sub>L</sub> = 50 V – ohne schnelle Abschaltung lebensgefährlich.`:""}</div>`:`<div class="feedback nein">Rote Felder stimmen noch nicht. Hast du richtig gerundet? Nutze die Hilfen oder vergleiche mit dem Lösungsweg.</div>`);
+}
+
+/* =========================================================
+   KARTEIKARTEN (Frage, Antwort)
+   ========================================================= */
+const KARTEN = {
+ g1:[["Was ist ein <b>Kurzschluss</b>?","Leitende Verbindung zwischen zwei aktiven Leitern (z. B. L–N oder L1–L2) <b>ohne</b> Verbraucher dazwischen. Der Strom wird sehr groß, die Sicherung löst aus."],
+  ["Was ist ein <b>Leiterschluss</b>?","Leitende Verbindung zwischen aktiven Leitern, bei der noch ein <b>Verbraucher (Nutzwiderstand)</b> im Stromkreis liegt. Der Strom steigt kaum – die Sicherung löst meist nicht aus."],
+  ["Was ist ein <b>Körperschluss</b>?","Leitende Verbindung zwischen einem aktiven Leiter und dem <b>Körper</b> (leitfähiges Gehäuse) eines Betriebsmittels."],
+  ["Was ist ein <b>Erdschluss</b>?","Leitende Verbindung eines aktiven Leiters mit der <b>Erde</b> oder mit geerdeten Teilen (Erdreich, Baustahl)."],
+  ["Nenne ein Beispiel für einen <b>Leiterschluss</b>.","Eine abisolierte Ader überbrückt den Lichtschalter → die Leuchte lässt sich nicht mehr ausschalten. Die Leuchte begrenzt den Strom."],
+  ["Nenne ein Beispiel für einen <b>Kurzschluss</b>.","Ein Bohrer trifft die NYM-Leitung in der Wand und verbindet L und N direkt."],
+  ["Vollkommener und unvollkommener Fehler?","Vollkommen: niederohmige Verbindung, R<sub>F</sub> ≈ 0 Ω. Unvollkommen: an der Fehlerstelle bleibt ein Übergangswiderstand R<sub>Ü</sub>."],
+  ["Gemeinsame Ursache aller Fehlerarten?","Ein <b>Isolationsfehler</b>: beschädigte, gealterte oder falsch montierte Isolierung."],
+  ["Welcher Fehler lag beim Unfall am Elektroherd vor?","<b>Körperschluss</b>: Der Außenleiter hatte Verbindung zum Herdgehäuse."]],
+ g2:[["Welche Folgen kann Strom im Körper haben?","Muskelverkrampfung, Atemlähmung, Herzkammerflimmern, Herzstillstand, innere und äußere Verbrennungen, Nervenschäden, Folgeunfälle (Sturz)."],
+  ["Welche Faktoren bestimmen die Wirkung?","Stromstärke, Einwirkdauer, Stromweg, Stromart/Frequenz (AC/DC), Körperwiderstand."],
+  ["Wahrnehmbarkeitsschwelle (AC)?","ca. 0,5 mA – Kurve a. Mit den Fingern ab ca. 1 mA."],
+  ["Loslassschwelle (AC)?","ca. 10 mA (Frauen ab 6 mA, Männer ab 9 mA) – Kurve b. Darüber kann man nicht mehr loslassen."],
+  ["Flimmerschwelle (AC)?","Kurve c: bei langer Einwirkung ab ca. 40–50 mA, bei sehr kurzer Einwirkung erst ab ca. 500 mA. Rechts davon: Herzkammerflimmern wahrscheinlich."],
+  ["Bereiche ① bis ④?","① keine Reaktion · ② spürbar, keine gefährliche Wirkung · ③ Verkrampfung, Atemprobleme, Herzrhythmusstörungen · ④ Herzkammerflimmern wahrscheinlich."],
+  ["Warum ist DC bei gleicher Stromstärke weniger gefährlich?","Alle Schwellen liegen höher (Wahrnehmung ca. 2 mA, Flimmerschwelle 2- bis 4-mal höher). Deshalb U<sub>L</sub> = 120 V DC statt 50 V AC."],
+  ["Warum spielt die Einwirkdauer eine so große Rolle?","Je länger der Strom fließt, desto kleiner ist der Strom, der Herzkammerflimmern auslöst. Schutzeinrichtungen müssen deshalb schnell abschalten."]],
+ g3:[["Formel für die Berührungsspannung?","U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub>"],
+  ["Mit welchem Körperwiderstand rechnest du?","R<sub>K</sub> = 1 kΩ bis 1,5 kΩ – er ist immer vorgegeben und wird nicht berechnet."],
+  ["U<sub>L</sub> für Menschen?","50 V AC · 120 V DC"],
+  ["U<sub>L</sub> für Nutztiere?","25 V AC · 60 V DC (landwirtschaftliche Betriebsstätten)"],
+  ["Was ist die Berührungsspannung?","Die Spannung, die bei einem Fehler am Körper des Menschen abfällt (zwischen Hand und Fuß oder Hand und Hand)."],
+  ["Körperstrom bei 230 V und R<sub>K</sub> = 1 kΩ?","I<sub>K</sub> = 230 V / 1000 Ω = 230 mA → lebensgefährlich."],
+  ["Warum liegt U<sub>L</sub> bei 50 V AC?","50 V / 1 kΩ = 50 mA – ungefähr die Flimmerschwelle bei langer Einwirkdauer."]],
+ g4:[["Was ist <b>direktes Berühren</b>?","Berühren eines <b>aktiven Teils</b>, das betriebsmäßig unter Spannung steht (z. B. blanke Ader L)."],
+  ["Was ist <b>indirektes Berühren</b>?","Berühren eines <b>Körpers</b> (leitfähiges Gehäuse), der nur durch einen Fehler (Körperschluss) unter Spannung steht."],
+  ["Was ist <b>Basisschutz</b>?","Schutz gegen direktes Berühren: Isolierung, Abdeckungen, Umhüllungen, Hindernisse, Abstand."],
+  ["Was ist <b>Fehlerschutz</b>?","Schutz bei indirektem Berühren: Schutzleiter mit automatischer Abschaltung, Schutzisolierung, Schutzkleinspannung."],
+  ["Was ist der <b>zusätzliche Schutz</b>?","RCD mit I<sub>ΔN</sub> ≤ 30 mA – schützt auch, wenn Basis- und Fehlerschutz versagen."]],
+ g5:[["Was beschreibt die 1. Ziffer im IP-Code?","Schutz gegen Fremdkörper und Berühren (0 bis 6)."],
+  ["Was beschreibt die 2. Ziffer im IP-Code?","Schutz gegen Wasser (0 bis 9)."],
+  ["Was bedeutet IP 44?","Schutz gegen Fremdkörper ≥ 1 mm und gegen Spritzwasser aus allen Richtungen – z. B. Außenwand."],
+  ["Was bedeutet das X in IP X4?","Die Ziffer ist nicht angegeben. Hier: nur der Wasserschutz (Spritzwasser) wird genannt."],
+  ["Schutzklasse I – Schutz durch?","Schutzleiteranschluss am Gehäuse (z. B. Elektroherd, Waschmaschine)."],
+  ["Schutzklasse II – Schutz durch?","Schutzisolierung (doppelte oder verstärkte Isolierung), kein PE – z. B. Haartrockner. Symbol: zwei Quadrate."],
+  ["Schutzklasse III – Schutz durch?","Schutzkleinspannung SELV/PELV (≤ 50 V AC / 120 V DC) – z. B. LED-Streifen 12 V. Symbol: Raute mit III."]],
+ g6:[["Die 5 Sicherheitsregeln in Reihenfolge?","1 Freischalten · 2 Gegen Wiedereinschalten sichern · 3 Spannungsfreiheit feststellen · 4 Erden und kurzschließen · 5 Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"],
+  ["Wie stellst du die Spannungsfreiheit fest?","Mit einem zweipoligen Spannungsprüfer allpolig (L–N, L–PE, N–PE); Prüfer vorher und nachher testen."],
+  ["Darf man einen einpoligen Phasenprüfer zum Feststellen der Spannungsfreiheit benutzen?","Nein – er ist dafür nicht zulässig."],
+  ["Müssen Regel 4 und 5 immer angewendet werden?","In Niederspannungsanlagen darf auf Erden und Kurzschließen verzichtet werden, wenn keine Rückspeisung oder Spannungsübertragung droht. Abdecken ist nötig, wenn benachbarte Teile unter Spannung bleiben."],
+  ["Wie gehst du nach der Arbeit vor?","Maßnahmen in umgekehrter Reihenfolge aufheben, einschalten, Funktion und Schutzmaßnahmen prüfen."],
+  ["Wie sicherst du gegen Wiedereinschalten?","Sperrelement/Schloss am LS, Verbotsschild, Schraubsicherung mitnehmen."]],
+ g7:[["Wo beginnt und endet der Fehlerstrom?","Am Sternpunkt des Transformators (Wicklung Z<sub>T</sub>)."],
+  ["Was ist R<sub>B</sub>?","Widerstand des Betriebserders am Sternpunkt des Transformators."],
+  ["Was ist R<sub>St</sub>?","Standortwiderstand: Übergang von den Füßen zur Erde. Isolierender Standort: ∞."],
+  ["Wann liegen Widerstände in Reihe?","Wenn der Strom nur einen Weg hat und nacheinander durch alle fließt."],
+  ["Wann liegt der Schutzleiter parallel zum Menschen?","Wenn das Gerät am PE angeschlossen ist: Beide Wege beginnen am Gehäuse und enden am Sternpunkt."],
+  ["Formel für den Fehlerstrom?","I<sub>F</sub> = U<sub>0</sub> / R<sub>ges</sub> mit U<sub>0</sub> = 230 V"],
+  ["Unterschied U<sub>F</sub> und U<sub>B</sub>?","U<sub>F</sub>: Spannung Gehäuse gegen Bezugserde. U<sub>B</sub>: der Teil davon, der am Menschen abfällt."],
+  ["Warum ist der Schutzleiter so wirksam?","Sein kleiner Widerstand liegt parallel zum Menschen: Fast der ganze Strom fließt über den PE, die Sicherung löst schnell aus."]]
+};
+
+/* =========================================================
+   QUIZ  (k = Matrixkoordinate)
+   ========================================================= */
+const QUIZ = {
+ g1:[
+  {typ:"mc",k:"IA2",f:"Beim Bohren trifft der Bohrer die Leitung und verbindet L und N direkt. Welche Fehlerart?",o:["Kurzschluss","Leiterschluss","Körperschluss","Erdschluss"],r:0,e:"L und N direkt verbunden, ohne Verbraucher → Kurzschluss."},
+  {typ:"mc",k:"IA2",f:"Eine Ader überbrückt den Lichtschalter, die Leuchte geht nicht mehr aus. Welche Fehlerart?",o:["Kurzschluss","Leiterschluss","Körperschluss","Erdschluss"],r:1,e:"Die Leuchte liegt noch im Stromkreis → Leiterschluss."},
+  {typ:"mc",k:"IA2",f:"Der Außenleiter berührt das Blechgehäuse der Waschmaschine. Welche Fehlerart?",o:["Kurzschluss","Leiterschluss","Körperschluss","Erdschluss"],r:2,e:"Aktiver Leiter – leitfähiges Gehäuse → Körperschluss."},
+  {typ:"mc",k:"IA2",f:"Bei der Deckenmontage berührt der gequetschte Außenleiter den Baustahl der Decke. Welche Fehlerart?",o:["Kurzschluss","Leiterschluss","Körperschluss","Erdschluss"],r:3,e:"Verbindung mit geerdeten Teilen → Erdschluss."},
+  {typ:"mc",k:"IA2",f:"Warum löst die Sicherung bei einem Leiterschluss oft nicht aus?",o:["Weil der Verbraucher im Stromkreis den Strom begrenzt","Weil der Neutralleiter unterbrochen ist","Weil die Spannung sinkt","Weil Leiterschlüsse nur bei Gleichstrom vorkommen"],r:0,e:"Der Nutzwiderstand bleibt im Stromkreis, der Strom steigt kaum."},
+  {typ:"zu",k:"IA1",f:"Ordne die Definitionen zu.",p:[["Kurzschluss","aktive Leiter ohne Verbraucher verbunden"],["Leiterschluss","aktive Leiter mit Verbraucher im Weg verbunden"],["Körperschluss","aktiver Leiter mit Gehäuse verbunden"],["Erdschluss","aktiver Leiter mit Erde verbunden"]],e:"Merke: Entscheidend ist, WAS mit dem aktiven Leiter verbunden ist."}],
+ g2:[
+  {typ:"mc",k:"IA2",f:"Körperstrom 200 mA, Einwirkdauer 50 ms. Welcher Wirkungsbereich?",o:["①","②","③","④"],r:2,e:"200 mA liegen rechts von Kurve b, aber links von c (500 mA bei kurzer Dauer) → ③."},
+  {typ:"mc",k:"IA2",f:"Körperstrom 2 mA, Einwirkdauer 200 ms. Welcher Wirkungsbereich?",o:["①","②","③","④"],r:1,e:"Über 0,5 mA (Kurve a), weit unter der Loslassschwelle → ②."},
+  {typ:"mc",k:"IA2",f:"Körperstrom 0,75 A, Einwirkdauer 20 ms. Welcher Wirkungsbereich?",o:["①","②","③","④"],r:3,e:"750 mA liegen rechts der Flimmerschwelle (500 mA) → ④."},
+  {typ:"mc",k:"IA1",f:"Ab etwa welchem Strom kann man bei Wechselstrom nicht mehr loslassen?",o:["0,5 mA","10 mA","50 mA","500 mA"],r:1,e:"Loslassschwelle ca. 10 mA (Frauen 6 mA, Männer 9 mA)."},
+  {typ:"mc",k:"IA1",f:"Welcher Faktor beeinflusst die Wirkung des Stroms im Körper NICHT?",o:["Einwirkdauer","Stromweg","Farbe der Aderisolierung","Stromart (AC/DC)"],r:2,e:"Stromstärke, Dauer, Weg, Stromart und Körperwiderstand – die Aderfarbe nicht."},
+  {typ:"mc",k:"IA2",f:"Warum ist die zulässige Berührungsspannung bei DC (120 V) höher als bei AC (50 V)?",o:["Weil die Schwellen für Gleichstrom deutlich höher liegen","Weil DC nur in Kleinspannungsanlagen vorkommt","Weil der Körperwiderstand bei DC kleiner ist","Weil DC nicht über das Herz fließt"],r:0,e:"50-Hz-Wechselstrom reizt Muskeln und Herz stärker – bei DC liegen alle Schwellen höher."}],
+ g3:[
+  {typ:"zahl",k:"IA3",f:"I<sub>K</sub> = 25 mA, R<sub>K</sub> = 1,2 kΩ. Berechne U<sub>B</sub>.",l:30,nk:1,einheit:"V",e:"U<sub>B</sub> = 25 mA · 1,2 kΩ = 30,0 V."},
+  {typ:"zahl",k:"IA3",f:"Ein Mensch (R<sub>K</sub> = 1,5 kΩ) berührt direkt einen Außenleiter (230 V). Berechne I<sub>K</sub> in mA.",l:153.333,nk:1,einheit:"mA",e:"I<sub>K</sub> = 230 V / 1500 Ω = 153,3 mA."},
+  {typ:"zahl",k:"IA3",f:"I<sub>K</sub> = 200 mA, R<sub>K</sub> = 1,2 kΩ. Berechne U<sub>B</sub>.",l:240,nk:1,einheit:"V",e:"U<sub>B</sub> = 0,2 A · 1200 Ω = 240,0 V."},
+  {typ:"mc",k:"IA1",f:"Wie groß ist U<sub>L</sub> für Menschen bei Wechselspannung?",o:["25 V","50 V","120 V","230 V"],r:1,e:"50 V AC (120 V DC)."},
+  {typ:"mc",k:"IA1",f:"Wie groß ist U<sub>L</sub> für Nutztiere bei Wechselspannung?",o:["12 V","25 V","50 V","60 V"],r:1,e:"Nutztiere: 25 V AC, 60 V DC."},
+  {typ:"mc",k:"IA2",f:"Wie bestimmst du den Körperwiderstand R<sub>K</sub> in einer Fehlerstromkreis-Aufgabe?",o:["Er ist vorgegeben (1 kΩ bis 1,5 kΩ)","Aus U<sub>B</sub> und I<sub>K</sub> berechnen","Mit dem Isolationsmessgerät messen","Aus der Schleifenimpedanz ablesen"],r:0,e:"R<sub>K</sub> wird immer vorgegeben."}],
+ g4:[
+  {typ:"mc",k:"IA2",f:"Ein Elektriker fasst beim Leuchtentausch an die blanke Ader L in der Klemme. Das ist …",o:["direktes Berühren","indirektes Berühren","ein Erdschluss","ein Leiterschluss"],r:0,e:"Das aktive Teil steht betriebsmäßig unter Spannung → direktes Berühren."},
+  {typ:"mc",k:"IA2",f:"Du fasst an eine Waschmaschine mit Körperschluss. Das ist …",o:["direktes Berühren","indirektes Berühren","Basisschutz","Schutzkleinspannung"],r:1,e:"Das Gehäuse führt nur wegen des Fehlers Spannung → indirektes Berühren."},
+  {typ:"mc",k:"IA1",f:"Welche Maßnahme gehört zum Basisschutz?",o:["Isolierung der aktiven Teile","Schutzleiter mit automatischer Abschaltung","Potentialausgleich","Schleifenimpedanzmessung"],r:0,e:"Basisschutz = Schutz gegen direktes Berühren: Isolierung, Abdeckung, Abstand."},
+  {typ:"mc",k:"IA1",f:"Welche Maßnahme gehört zum Fehlerschutz?",o:["Abdeckung","Hindernis","Schutzleiter mit automatischer Abschaltung","Aderisolierung"],r:2,e:"Fehlerschutz = Schutz bei indirektem Berühren."}],
+ g5:[
+  {typ:"zu",k:"IA1",f:"Ordne die Schutzklassen zu.",p:[["Schutzklasse I","Schutzleiteranschluss"],["Schutzklasse II","Schutzisolierung"],["Schutzklasse III","Schutzkleinspannung"]],e:"I = PE, II = doppelte Isolierung, III = Kleinspannung."},
+  {typ:"mc",k:"IA2",f:"Welche Schutzart brauchst du mindestens für eine Leuchte an der Außenwand?",o:["IP 20","IP 23","IP 44","IP 00"],r:2,e:"IP 44: Spritzwasser aus allen Richtungen."},
+  {typ:"mc",k:"IA1",f:"Was beschreibt die zweite Ziffer im IP-Code?",o:["Schutz gegen Wasser","Schutz gegen Fremdkörper","die Schutzklasse","die Bemessungsspannung"],r:0,e:"1. Ziffer Fremdkörper/Berühren, 2. Ziffer Wasser."},
+  {typ:"mc",k:"IA2",f:"Ein Haartrockner hat nur einen zweipoligen Stecker ohne Schutzkontakt. Welche Schutzklasse?",o:["I","II","III","keine"],r:1,e:"Schutzisolierung, kein PE → Schutzklasse II."}],
+ g6:[
+  {typ:"zu",k:"IA1",f:"Ordne jeder Regel ihre Nummer zu.",p:[["Freischalten","1"],["Gegen Wiedereinschalten sichern","2"],["Spannungsfreiheit feststellen","3"],["Erden und kurzschließen","4"],["Abdecken oder abschranken","5"]],e:"Frei – Sichern – Feststellen – Erden – Abdecken."},
+  {typ:"mc",k:"IC2",f:"Womit stellst du die Spannungsfreiheit fest?",o:["zweipoliger Spannungsprüfer","einpoliger Phasenprüfer","Isolationsmessgerät","Blick auf den LS-Schalter"],r:0,e:"Nur ein zweipoliger Spannungsprüfer ist zulässig – allpolig prüfen."},
+  {typ:"mc",k:"IC2",f:"Du tauschst eine beschädigte Steckdose. Was tust du direkt nach dem Abschalten des LS?",o:["Gegen Wiedereinschalten sichern","Spannungsfreiheit feststellen","Steckdose abschrauben","Erden"],r:0,e:"Regel 2 folgt auf Regel 1."},
+  {typ:"mc",k:"IC2",f:"Darf in einer Niederspannungsanlage auf „Erden und kurzschließen“ verzichtet werden?",o:["Ja, wenn keine Gefahr der Rückspeisung oder Spannungsübertragung besteht","Nein, nie","Ja, immer","Nur bei Gleichspannung"],r:0,e:"In Anlagen bis 1000 V unter dieser Bedingung ja."}],
+ g7:[
+  {typ:"mc",k:"IA2",f:"Ein Gerät ohne Schutzleiter hat Körperschluss, der Mensch steht auf leitendem Boden. Wie liegen die Widerstände?",o:["alle in Reihe","R<sub>PE</sub> parallel zum Menschen","R<sub>K</sub> parallel zu R<sub>B</sub>","alle parallel"],r:0,e:"Nur ein Weg: Trafo – L – Gehäuse – Mensch – Erde – R<sub>B</sub>."},
+  {typ:"mc",k:"IA2",f:"Das Gerät ist am Schutzleiter angeschlossen. Welcher Widerstand liegt parallel zum Zweig über den Menschen?",o:["R<sub>PE</sub>","R<sub>L</sub>","Z<sub>T</sub>","R<sub>N</sub>"],r:0,e:"PE-Weg und Mensch-Weg beginnen am Gehäuse und enden am Sternpunkt."},
+  {typ:"zahl",k:"IA3",f:"Skript Aufgabe 1: R<sub>ges</sub> = 2097,29 Ω. Berechne I<sub>F</sub> in mA.",l:109.665,nk:1,einheit:"mA",e:"I<sub>F</sub> = 230 V / 2097,29 Ω = 109,7 mA."},
+  {typ:"zahl",k:"IA3",f:"Skript Aufgabe 1: I<sub>K</sub> = 109,7 mA, R<sub>K</sub> = 1,5 kΩ. Berechne U<sub>B</sub>.",l:164.498,nk:1,einheit:"V",e:"U<sub>B</sub> = 109,7 mA · 1,5 kΩ = 164,5 V."},
+  {typ:"mc",k:"IB2",f:"Welcher Widerstand liegt beim Körperschluss NIE im Fehlerstromkreis?",o:["Widerstand des Neutralleiters R<sub>N</sub>","Leitungswiderstand R<sub>L</sub>","Betriebserder R<sub>B</sub>","Transformatorimpedanz Z<sub>T</sub>"],r:0,e:"Der Fehlerstrom fließt über L zum Gehäuse und über PE oder Erde zurück – nicht über N."}],
+ g8:[
+  {typ:"zahl",k:"IA3",f:"Kapitel 4.2 Aufgabe 1: Z<sub>T</sub> = 0,02 Ω, R<sub>L</sub> = 0,68 Ω, R<sub>K</sub> = 1 kΩ, R<sub>St</sub> = 20 Ω, R<sub>B</sub> = 0,5 Ω, kein PE. Berechne I<sub>K</sub> in mA.",l:225.225,nk:1,einheit:"mA",e:"R<sub>ges</sub> = 1021,2 Ω; I<sub>K</sub> = 230 V / 1021,2 Ω = 225,2 mA."},
+  {typ:"zahl",k:"IA3",f:"Kapitel 4.2 Aufgabe 2: Z<sub>T</sub> = 0,02 Ω, R<sub>L</sub> = 0,68 Ω, R<sub>K</sub> = 1 kΩ, R<sub>E</sub> = 2 Ω, R<sub>B</sub> = 0,5 Ω, kein PE. Berechne U<sub>B</sub>.",l:229.266,nk:1,einheit:"V",e:"R<sub>ges</sub> = 1003,2 Ω; I<sub>K</sub> = 229,3 mA; U<sub>B</sub> = 229,3 V."},
+  {typ:"zahl",k:"IA3",f:"Kapitel 4.2 Aufgabe 3 (mit PE): R<sub>L</sub> = 0,25 Ω, R<sub>PE</sub> = 0,2 Ω, R<sub>K</sub> = 1000 Ω, R<sub>B</sub> = 5 Ω. Berechne U<sub>B</sub>.",l:101.702,nk:1,einheit:"V",e:"R<sub>P</sub> = 0,2 · 1005 / 1005,2 = 0,19996 Ω; R<sub>ges</sub> = 0,44996 Ω; I<sub>F</sub> = 511,2 A; U<sub>P</sub> = 102,2 V; I<sub>K</sub> = 101,7 mA; U<sub>B</sub> = 101,7 V."},
+  {typ:"mc",k:"IA2",f:"Warum ist der Fehlerstrom bei angeschlossenem Schutzleiter so groß (mehrere 100 A)?",o:["Der kleine R<sub>PE</sub> liegt parallel zum Menschen und bestimmt R<sub>ges</sub>","Weil der Mensch einen kleineren Widerstand hat","Weil der Neutralleiter mitwirkt","Weil der Betriebserder kurzgeschlossen ist"],r:0,e:"R<sub>ges</sub> liegt nur noch bei unter 1 Ω → großer Strom → Sicherung löst schnell aus."},
+  {typ:"mc",k:"IB2",f:"Der Mensch steht auf einer Isoliermatte und berührt nur das Gehäuse eines Geräts ohne PE. Was passiert?",o:["Es fließt kein Körperstrom – es gibt keinen geschlossenen Stromkreis","Es fließt der volle Kurzschlussstrom","Die Sicherung löst aus","Der Strom fließt über den Neutralleiter"],r:0,e:"Ohne zweiten Kontakt zur Erde (R<sub>St</sub> = ∞) ist der Fehlerstromkreis offen. Gefährlich wird es, sobald er ein geerdetes Teil anfasst."}]
+};
+
+/* =========================================================
+   SEITEN, NAVIGATION, KARTEIKASTEN, QUIZ, TEST
+   ========================================================= */
+const SEITEN = [["start","🗺️ Schuljahr"],["gf","⚠️ Gefahren und Sicherheit"],["fs","🧩 Fehlerstromkreis-Trainer"],["info","ℹ️ So lernst du"]];
+function nav(aktiv){
+ $("#nav").innerHTML = SEITEN.map(([id,t])=>`<button class="${id===aktiv?'aktiv':''}" onclick="zeige('${id}')">${t}</button>`).join("")
+  + (stand.lehrer?`<span style="margin-left:auto;align-self:center;font-size:12px;background:var(--gelb-hell);border:1px solid var(--gelb);border-radius:12px;padding:4px 10px">👩‍🏫 Lehrermodus · <a href="?lehrer=0">beenden</a></span>`:"");
+}
+function zeige(id,arg){
+ const st=STATIONEN.find(s=>s.id===id);
+ nav(st?st.thema:id); window.scrollTo(0,0);
+ if(id==="start") seiteStart();
+ else if(THEMA_ST[id]) seiteThema(id);
+ else if(id==="fs") seiteStation("g8","tool");
+ else if(id==="info") seiteInfo();
+ else if(st&&st.test) seiteTest(id);
+ else seiteStation(id,arg);
+}
+function kartenFortschritt(id){const n=KARTEN[id].length;let p=0;KARTEN[id].forEach((_,i)=>{p+=(stand.fach[id+"-"+i]||1)-1;});return Math.round(p/(2*n)*100);}
+function themaFortschritt(t){const a=THEMA_ST[t];return Math.round(a.filter(s=>(stand.quiz[s.id]||0)>=80).length/a.length*100);}
+const testId=t=>THEMA_ST[t].find(s=>s.test).id;
+
+function seiteStart(){
+ $("#app").innerHTML = `
+ <div class="karte"><h2>Installations- und Energietechnik – dein Schuljahr</h2>
+  <p>Hier siehst du alle Themen der Lernsituation „Die Steckdosenstromkreise für einen Kopierraum planen“. Ein Thema wird freigeschaltet, sobald es im Unterricht dran ist. In jedem Thema findest du <b>Erklärungen</b>, <b>Karteikarten</b>, ein <b>Quiz</b> (bestanden ab 80 %) und Trainer mit immer neuen Aufgaben.</p>
+  <p class="klein">Lernfeld 5: Elektroenergieversorgung und Sicherheit von Anlagen und Geräten konzipieren · Dein Fortschritt wird nur in diesem Browser gespeichert.</p></div>
+ <div class="raster">${THEMEN.map(t=>{
+  if(!t.aktiv) return `<div class="station zu"><span class="badge">🔒 folgt</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p></div>`;
+  const fp=themaFortschritt(t.id), fertig=(stand.quiz[testId(t.id)]||0)>=80;
+  return `<div class="station" onclick="zeige('${t.id}')"><span class="badge ${fertig?'ok':''}">${fertig?'✓ abgeschlossen':'offen'}</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p>
+   <div class="balken"><div style="width:${fp}%"></div></div><div class="status">Stationen bestanden: ${fp} %</div></div>`;}).join("")}</div>`;
+}
+function seiteThema(t){
+ const T=THEMEN.find(x=>x.id===t), STL=THEMA_ST[t], ZIELE=ZIELE_T[t];
+ $("#app").innerHTML = `
+ <div class="karte"><button class="btn zweit klein" onclick="zeige('start')">← Schuljahr</button>
+  <h2 style="margin-top:12px">${T.icon} Thema ${T.nr}: ${T.titel}</h2>
+  <div class="merke"><b>Leitsituation:</b> ${LEIT[t]}</div>
+  <h3>Dein Lernpfad</h3>
+  <p class="klein">Alle Stationen sind offen. Die Reihenfolge von oben nach unten ist empfohlen. Kennst du deine Schwächen (Punktmatrix unten, Quizergebnisse), starte direkt dort. Eine Station gilt ab 80 % im Quiz als geschafft ✓.</p>
+  <div class="pfad">${STL.map((s,i)=>{const q=stand.quiz[s.id],kp=KARTEN[s.id]?kartenFortschritt(s.id):null;
+   return `<div class="station" onclick="zeige('${s.id}')"><div class="icon">${s.icon}</div><div style="flex:1">
+    <div class="nr">${s.test?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>${s.text}</p>
+    <div class="status">${kp!==null?`Karteikarten ${kp} % sicher · `:""}Quiz ${q===undefined?'offen':q+' %'}</div></div>
+    <span class="badge ${q>=80?'ok':''}" style="position:static">${q>=80?'✓':'○'}</span></div>`;}).join("")}</div></div>
+ <div class="karte"><h3>Das kannst du am Ende dieses Themas</h3>
+  <table><tr><th style="width:70px">Ziel</th><th>Du …</th></tr>${ZIELE.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1]}</td></tr>`).join("")}</table></div>
+ <div class="karte"><h3>Punktmatrix – schätze dich selbst ein</h3>
+  <p class="klein">Klicke an, wie sicher du dich fühlst. Vergleiche danach mit deinen Quizergebnissen. Bei ○ oder ◐: Karteikarten und Trainer der passenden Station wiederholen.</p>
+  <table class="matrix"><tr><th style="width:70px">Ziel</th><th>Ich …</th><th>● sicher</th><th>◐ teilweise</th><th>○ noch nicht</th></tr>
+  ${ZIELE.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1]}</td>${["s","t","n"].map(v=>`<td><input type="radio" name="m_${z[0]}" ${stand.matrix[mk(t,z[0])]===v?'checked':''} onchange="stand.matrix['${mk(t,z[0])}']='${v}';sichern()"></td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+function seiteStation(id,tab="info"){
+ const s=STATIONEN.find(x=>x.id===id);
+ const tabs=[["info","Erklärung"]]; if(KARTEN[id])tabs.push(["karten","Karteikarten"]); if(s.tool)tabs.push(["tool",s.tool[0]]); if(QUIZ[id])tabs.push(["quiz","Quiz"]);
+ $("#app").innerHTML = `<div class="karte"><button class="btn zweit klein" onclick="zeige('${s.thema}')">← Lernpfad ${THEMEN.find(x=>x.id===s.thema).titel}</button>
+  <h2 style="margin-top:12px">${s.icon} ${s.titel}</h2>
+  <div class="tabs">${tabs.map(([t,n])=>`<button class="${tab===t?'aktiv':''}" onclick="stationTab('${id}','${t}')">${n}</button>`).join("")}</div><div id="inhalt"></div></div>`;
+ const weiter=tabs[tabs.findIndex(x=>x[0]===tab)+1];
+ if(tab==="info"){ $("#inhalt").innerHTML=INFO[id]()+(weiter?`<p><button class="btn" onclick="stationTab('${id}','${weiter[0]}')">Weiter: ${weiter[1]} →</button></p>`:""); if(s.init) window[s.init]("viz"); if($("#skbild")) $("#skbild").innerHTML=skBild(); }
+ else if(tab==="karten") karteikarten(id);
+ else if(tab==="quiz") quizStart(id,QUIZ[id],"inhalt",id);
+ else window[s.tool[1]]("inhalt");
+}
+function stationTab(id,t){window.scrollTo(0,0);seiteStation(id,t);}
+
+/* ---------- Karteikasten mit 3 Fächern ---------- */
+const STAPEL = {};
+const fachVon = (id,i) => stand.fach[id+"-"+i]||1;
+function neueRunde(id){const st=STAPEL[id]||(STAPEL[id]={runde:0,queue:[]});st.runde++;const alle=KARTEN[id].map((_,i)=>i);
+ const f1=mischen(alle.filter(i=>fachVon(id,i)===1));let f2=mischen(alle.filter(i=>fachVon(id,i)===2));if(f1.length&&st.runde%2===1)f2=[];st.queue=f1.concat(f2);}
+function karteikarten(id){
+ const zaehl=f=>KARTEN[id].filter((_,i)=>fachVon(id,i)===f).length;
+ const kopf=`<div class="fach"><span>Fach 1 (neu): ${zaehl(1)}</span><span>Fach 2 (fast): ${zaehl(2)}</span><span style="background:var(--gruen-hell)">Fach 3 (sicher): ${zaehl(3)}</span></div>`;
+ if(zaehl(3)===KARTEN[id].length){$("#inhalt").innerHTML=kopf+`<div class="feedback ok">Alle Karten sind in Fach 3. Stark! Mach jetzt das Quiz.</div>
+  <p><button class="btn" onclick="stationTab('${id}','quiz')">Zum Quiz →</button> <button class="btn zweit" onclick="kartenReset('${id}')">↺ Karteikasten zurücksetzen</button></p>`;return;}
+ const st=STAPEL[id]; if(!st||!st.queue.length) neueRunde(id);
+ const q=STAPEL[id].queue,i=q[0],k=KARTEN[id][i];
+ $("#inhalt").innerHTML=kopf+`<p class="klein">Runde ${STAPEL[id].runde} · noch ${q.length} ${q.length===1?'Karte':'Karten'} in dieser Runde · Fach dieser Karte: ${fachVon(id,i)} · Klicke auf die Karte zum Umdrehen. Antworte erst im Kopf oder laut.</p>
+  <div class="flip" id="flip" onclick="this.classList.toggle('um')"><div class="innen"><div class="seite">${k[0]}</div><div class="seite rueck">${k[1]}</div></div></div>
+  <button class="btn gruen" onclick="kartenWertung('${id}',true)">✓ Gewusst</button> <button class="btn zweit" onclick="kartenWertung('${id}',false)">✗ Nochmal</button>`;
+}
+function kartenWertung(id,ok){const q=STAPEL[id].queue,i=q.shift(),key=id+"-"+i,f=fachVon(id,i);
+ if(ok){stand.fach[key]=Math.min(3,f+1);}else{stand.fach[key]=1;q.splice(Math.min(3,q.length),0,i);} sichern();karteikarten(id);}
+function kartenReset(id){KARTEN[id].forEach((_,i)=>delete stand.fach[id+"-"+i]);delete STAPEL[id];sichern();karteikarten(id);}
+
+/* ---------- Quiz ---------- */
+let Q=null;
+function quizStart(name,fragen,ziel,speicherId){Q={name,fragen:mischen(fragen),nr:0,punkte:0,ziel,speicherId,beantwortet:false,log:[]};quizFrage();}
+function quizFrage(){
+ const f=Q.fragen[Q.nr]; Q.beantwortet=false;
+ let html=`<div class="fortschritt">Frage ${Q.nr+1} von ${Q.fragen.length} · ${f.k}</div><div class="frage">${f.f}</div>`;
+ if(f.typ==="mc"){ const ord=mischen(f.o.map((_,i)=>i)); html+=`<div class="optionen">${ord.map(i=>`<label id="opt${i}"><input type="radio" name="mc" value="${i}"> ${f.o[i]}</label>`).join("")}</div>`; }
+ else if(f.typ==="zahl"){ html+=`<p class="klein"><b>Ergebnis auf ${nkText(f.nk)} runden.</b></p><input type="text" inputmode="decimal" autocomplete="off" id="eing" style="width:190px" placeholder="${nkText(f.nk)}"> ${f.einheit}`; }
+ else { const rechts=mischen(f.p.map(x=>x[1])); html+=`<div class="zuord">${f.p.map((x,i)=>`<div><b>${x[0]}</b></div><select id="z${i}"><option value="">– wählen –</option>${rechts.map(r=>`<option>${r}</option>`).join("")}</select>`).join("")}</div>`; }
+ html+=`<p><button class="btn" id="pruef" onclick="quizPruefen()">Prüfen</button></p><div id="fb"></div>`;
+ document.getElementById(Q.ziel).innerHTML=html;
+}
+function quizPruefen(){
+ if(Q.beantwortet)return; const f=Q.fragen[Q.nr]; let ok=false;
+ if(f.typ==="mc"){const w=document.querySelector('input[name=mc]:checked');if(!w)return;ok=+w.value===f.r;document.getElementById("opt"+f.r).classList.add("richtig");if(!ok)document.getElementById("opt"+w.value).classList.add("falsch");}
+ else if(f.typ==="zahl"){const v=zahl($("#eing").value);if(isNaN(v))return;ok=gerundetOk(v,f.l,f.nk);$("#eing").className=ok?"ok":"nein";}
+ else {if(f.p.some((x,i)=>!$("#z"+i).value))return;ok=f.p.every((x,i)=>$("#z"+i).value===x[1]);}
+ Q.beantwortet=true; if(ok)Q.punkte++; Q.log.push({f:f.f,ok,k:f.k});
+ const letzte=Q.nr===Q.fragen.length-1;
+ $("#fb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> ${f.e}</div><p><button class="btn" onclick="${letzte?'quizEnde()':'Q.nr++;quizFrage()'}">${letzte?'Auswertung':'Nächste Frage →'}</button></p>`;
+ $("#pruef").disabled=true;
+}
+function quizEnde(){
+ const pz=Math.round(Q.punkte/Q.fragen.length*100);
+ if(Q.speicherId){stand.quiz[Q.speicherId]=Math.max(pz,stand.quiz[Q.speicherId]||0);sichern();}
+ const qt=themaVon(Q.speicherId), falsch=Q.log.filter(x=>!x.ok), n=naechste(Q.speicherId), st=STATIONEN.find(x=>x.id===Q.speicherId);
+ document.getElementById(Q.ziel).innerHTML=`<div class="ergebnis">${pz} % – ${pz>=80?'bestanden ✓':'noch nicht bestanden'}</div><p>${Q.punkte} von ${Q.fragen.length} Fragen richtig.</p>${koordTabelle()}
+  ${falsch.length?`<div class="merke"><b>Das wiederholst du noch einmal:</b><ul>${falsch.map(x=>`<li>${x.f}</li>`).join("")}</ul></div>`:''}
+  ${pz>=80&&n?`<p><button class="btn gruen" onclick="zeige('${n.id}')">Weiter zu: ${n.titel} →</button></p>`:""}
+  ${pz>=80&&st&&st.test?`<div class="feedback ok">🎉 <b>Thema abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft – dann darfst du mit auf die Baustelle.</div>`:""}
+  ${pz<80?`<div class="hinweis">Unter 80 %: Wiederhole die Erklärung und die Karteikarten zu den falschen Fragen und versuch es noch einmal.</div>`:""}
+  <button class="btn ${pz>=80?'zweit':''}" onclick="quizStart(Q.name,Q.fragen,Q.ziel,Q.speicherId)">Quiz wiederholen</button> <button class="btn zweit" onclick="zeige('${qt}')">Zum Lernpfad</button>`;
+}
+function koordTabelle(){const g={};Q.log.forEach(x=>{g[x.k]=g[x.k]||[0,0];g[x.k][1]++;if(x.ok)g[x.k][0]++;});
+ return `<table style="max-width:640px;margin:8px 0 12px"><tr><th>Ziel</th><th>Bereich</th><th>richtig</th><th>Stand</th></tr>${Object.keys(g).sort().map(k=>{const [a,n]=g[k],p=a/n;return `<tr><td>${k}</td><td>${KOORD[k]||''}</td><td>${a} / ${n}</td><td>${p>=0.8?'● sicher':(p>=0.5?'◐ teilweise':'○ noch nicht')}</td></tr>`;}).join("")}</table>`;}
+function seiteTest(id){
+ const t=themaVon(id),cfg=TEST_ANZ[t],T=THEMEN.find(x=>x.id===t),st=STATIONEN.find(x=>x.id===id);
+ const pool=[].concat(...Object.keys(cfg.anz).map(k=>QUIZ[k])),auswahl=[];
+ Object.keys(cfg.anz).forEach(k=>auswahl.push(...mischen(QUIZ[k]).slice(0,cfg.anz[k])));
+ const rest=mischen(pool.filter(f=>!auswahl.includes(f))).slice(0,Math.max(0,cfg.n-auswahl.length));
+ $("#app").innerHTML=`<div class="karte"><button class="btn zweit klein" onclick="zeige('${t}')">← Lernpfad ${T.titel}</button><h2 style="margin-top:12px">🏁 ${st.titel}</h2>
+  <p class="klein">${cfg.n} Fragen aus allen Stationen, jedes Mal neu zusammengestellt. Bestanden ab 80 %. Hilfsmittel: Taschenrechner, Tabellenbuch.</p><div id="inhalt"></div></div>`;
+ quizStart(id,mischen(auswahl.concat(rest)),"inhalt",id);
+}
+function seiteInfo(){
+ $("#app").innerHTML=`<div class="karte"><h2>So lernst du mit Lernfit IET</h2><ol>
+  <li><b>Lernpfad:</b> Alle Stationen sind offen. Arbeite zuerst dort, wo du unsicher bist. Eine Station ist geschafft, wenn du ihr Quiz mit mindestens 80 % bestehst.</li>
+  <li><b>Erklärung:</b> Lies die Station, probiere die Grafiken aus und rechne die Beispiele selbst nach.</li>
+  <li><b>Karteikarten (3 Fächer):</b> Frage lesen, Antwort laut sagen, Karte umdrehen. „Gewusst“ schiebt die Karte ein Fach weiter (1 → 2 → 3), „Nochmal“ legt sie zurück in Fach 1. Neue Karten aus Fach 1 kommen öfter dran als Karten aus Fach 2.</li>
+  <li><b>Quiz:</b> Auswahl-, Rechen- und Zuordnungsaufgaben. Am Ende siehst du, ob du beim Nennen (IA1), Erklären (IA2), Berechnen (IA3) oder Einzeichnen (IB2) noch Lücken hast.</li>
+  <li><b>Trainer:</b> Fehler-Trainer, Rechentrainer und Fehlerstromkreis-Trainer liefern immer neue Aufgaben mit gestuften Hilfen.</li>
+  <li><b>Punktmatrix:</b> Schätze dich auf der Themenseite selbst ein und vergleiche mit deinen Ergebnissen.</li></ol>
+  <div class="hinweis">Dein Fortschritt wird nur auf diesem Gerät im Browser gespeichert. Es werden keine Namen oder persönlichen Daten erfasst.</div>
+  <p><button class="btn zweit" onclick="if(confirm('Wirklich alles zurücksetzen?')){stand={quiz:{},fach:{},matrix:{},trainer:{},lehrer:stand.lehrer};sichern();zeige('start')}">Fortschritt zurücksetzen</button></p></div>`;
+}
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return; if(e.target.id==="eing")quizPruefen(); else if(e.target.id==="treing")trainerPruefen(); else if(e.target.id&&e.target.id.startsWith("fs_"))fsPruefen();});
+zeige("start");
+
+
+</script>
+</body>
+</html>
