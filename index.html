@@ -6,18 +6,18 @@
 <title>Lernfit IET – EIE 11 · Installations- und Energietechnik</title>
 <style>
 
-:root{--rot:#C62828;--rot-hell:#fdecea;--grau:#5f6368;--linie:#dadce0;--bg:#f7f7f8;--gruen:#2e7d32;--gruen-hell:#e8f5e9;--gelb:#f9a825;--gelb-hell:#fff8e1;--blau:#1565c0;--blau-hell:#e3f2fd}
+:root{--schule:#1565c0;--schule-hell:#e3f2fd;--rot:#C62828;--rot-hell:#fdecea;--grau:#5f6368;--linie:#dadce0;--bg:#f7f7f8;--gruen:#2e7d32;--gruen-hell:#e8f5e9;--gelb:#f9a825;--gelb-hell:#fff8e1;--blau:#1565c0;--blau-hell:#e3f2fd}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#202124;line-height:1.45}
-header{background:#fff;border-bottom:3px solid var(--rot);padding:10px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+header{background:#fff;border-bottom:3px solid var(--schule);padding:10px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
 header .logo{border-right:1px solid var(--linie);padding-right:14px;display:flex}
 header h1{font-size:19px;margin:0}
-header .ober{font-size:11px;color:var(--rot);font-weight:bold}
+header .ober{font-size:11px;color:var(--schule);font-weight:bold}
 nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linie)}
 nav button{border:1px solid var(--linie);background:#fff;border-radius:18px;padding:6px 13px;cursor:pointer;font-size:14px}
-nav button.aktiv{background:var(--rot);color:#fff;border-color:var(--rot)}
+nav button.aktiv{background:var(--schule);color:#fff;border-color:var(--schule)}
 main{max-width:1080px;margin:0 auto;padding:18px}
-h2{color:var(--rot);margin:6px 0 12px;font-size:21px}
+h2{color:var(--schule);margin:6px 0 12px;font-size:21px}
 h3{margin:14px 0 8px;font-size:17px}
 .karte{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:16px;margin-bottom:14px}
 .hinweis{background:var(--gelb-hell);border-left:4px solid var(--gelb);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
@@ -27,13 +27,13 @@ h3{margin:14px 0 8px;font-size:17px}
 .merke{background:#f1f3f4;border-left:4px solid var(--grau);padding:10px 12px;border-radius:6px;margin:10px 0}
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
 .station{background:#fff;border:2px solid var(--linie);border-radius:12px;padding:14px;cursor:pointer;position:relative;transition:transform .1s}
-.station:hover{transform:translateY(-2px);border-color:var(--rot)}
+.station:hover{transform:translateY(-2px);border-color:var(--schule)}
 .station.zu{cursor:default;opacity:.55;background:#fafafa}
 .station.zu:hover{transform:none;border-color:var(--linie)}
 .station .icon{font-size:30px}
 .station h3{margin:6px 0 4px}
 .station p{margin:0;font-size:13px;color:var(--grau)}
-.station .nr{font-size:12px;color:var(--rot);font-weight:bold}
+.station .nr{font-size:12px;color:var(--schule);font-weight:bold}
 .balken{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
 .balken div{height:100%;background:var(--gruen)}
 .status{font-size:12px;margin-top:6px;color:var(--grau)}
@@ -41,9 +41,9 @@ h3{margin:14px 0 8px;font-size:17px}
 .badge.ok{background:var(--gruen);color:#fff}
 .tabs{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap;border-bottom:1px solid var(--linie)}
 .tabs button{border:none;border-bottom:3px solid transparent;background:none;padding:8px 10px;cursor:pointer;font-size:15px}
-.tabs button.aktiv{border-color:var(--rot);font-weight:bold}
-.btn{background:var(--rot);color:#fff;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;font-size:15px;margin:2px 0}
-.btn.zweit{background:#fff;color:var(--rot);border:1px solid var(--rot)}
+.tabs button.aktiv{border-color:var(--schule);font-weight:bold}
+.btn{background:var(--schule);color:#fff;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;font-size:15px;margin:2px 0}
+.btn.zweit{background:#fff;color:var(--schule);border:1px solid var(--schule)}
 .btn.gruen{background:var(--gruen)}
 .btn.klein{padding:5px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -91,7 +91,7 @@ svg text{font-family:Arial,sans-serif}
 .matrix input{transform:scale(1.25)}
 .schritt{counter-reset:s;list-style:none;padding:0}
 .schritt li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
-.schritt li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--rot);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold;font-size:14px;line-height:24px}
+.schritt li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--schule);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold;font-size:14px;line-height:24px}
 .ozfeld td{border:none;padding:4px 6px}
 @media(max-width:780px){.zwei{grid-template-columns:1fr}header h1{font-size:16px}.zuord{grid-template-columns:1fr}}
 
@@ -101,7 +101,7 @@ svg text{font-family:Arial,sans-serif}
 .luecke{display:inline-block;min-width:50px;border-bottom:1px solid #333}
 .fluss{stroke-dasharray:12 8;animation:fl 0.8s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-20}}
-.btn.klein{color:#fff}.btn.zweit.klein{color:var(--rot)}
+.btn.klein{color:#fff}.btn.zweit.klein{color:var(--schule)}
 
 </style>
 </head>
