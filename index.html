@@ -871,8 +871,10 @@ const QUIZ = {
    SEITEN, NAVIGATION, KARTEIKASTEN, QUIZ, TEST
    ========================================================= */
 const SEITEN = [["start","🗺️ Schuljahr"],["gf","⚠️ Gefahren und Sicherheit"],["fs","🧩 Fehlerstromkreis-Trainer"],["info","ℹ️ So lernst du"]];
+const HOME_URL="https://bs1-et.github.io/EIE11/";
+const HOME_BTN=`<button onclick="location.href=HOME_URL" title="Zur Übersicht aller Lern-Apps der Klasse EIE 11">🏠 Alle Lern-Apps EIE 11</button>`;
 function nav(aktiv){
- $("#nav").innerHTML = SEITEN.map(([id,t])=>`<button class="${id===aktiv?'aktiv':''}" onclick="zeige('${id}')">${t}</button>`).join("")
+ $("#nav").innerHTML = HOME_BTN + SEITEN.map(([id,t])=>`<button class="${id===aktiv?'aktiv':''}" onclick="zeige('${id}')">${t}</button>`).join("")
   + (stand.lehrer?`<span style="margin-left:auto;align-self:center;font-size:12px;background:var(--gelb-hell);border:1px solid var(--gelb);border-radius:12px;padding:4px 10px">👩‍🏫 Lehrermodus · <a href="?lehrer=0">beenden</a></span>`:"");
 }
 function zeige(id,arg){
@@ -891,7 +893,8 @@ const testId=t=>THEMA_ST[t].find(s=>s.test).id;
 
 function seiteStart(){
  $("#app").innerHTML = `
- <div class="karte"><h2>Installations- und Energietechnik – dein Schuljahr</h2>
+ <div class="karte"><p style="margin:0 0 8px"><a class="btn zweit klein" style="text-decoration:none" href="https://bs1-et.github.io/EIE11/">← Alle Lern-Apps EIE 11</a></p>
+  <h2>Installations- und Energietechnik – dein Schuljahr</h2>
   <p>Hier siehst du alle Themen der Lernsituation „Die Steckdosenstromkreise für einen Kopierraum planen“. Ein Thema wird freigeschaltet, sobald es im Unterricht dran ist. In jedem Thema findest du <b>Erklärungen</b>, <b>Karteikarten</b>, ein <b>Quiz</b> (bestanden ab 80 %) und Trainer mit immer neuen Aufgaben.</p>
   <p class="klein">Lernfeld 5: Elektroenergieversorgung und Sicherheit von Anlagen und Geräten konzipieren · Dein Fortschritt wird nur in diesem Browser gespeichert.</p></div>
  <div class="raster">${THEMEN.map(t=>{
