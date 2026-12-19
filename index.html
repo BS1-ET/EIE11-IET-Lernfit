@@ -104,6 +104,17 @@ svg text{font-family:Arial,sans-serif}
 .btn.klein{color:#fff}.btn.zweit.klein{color:var(--schule)}
 
 </style>
+<meta name="color-scheme" content="light dark">
+<script>/*BS1-DARKMODE*/try{var t=localStorage.getItem("lernfit_thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}function themaWechseln(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("lernfit_thema",t)}catch(e){}document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})}document.addEventListener("DOMContentLoaded",function(){var t=document.documentElement.dataset.theme;document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})});</script>
+<style>
+/* BS1-DARKMODE */
+html[data-theme=dark]{color-scheme:dark;--schule-hell:#192c3a;--rot-hell:#351b18;--grau:#e4e5e7;--linie:#383a3d;--bg:#222224;--gruen-hell:#233324;--gelb-hell:#3c3417;--blau-hell:#192c3a}
+html[data-theme=dark] body{background-color:#121418;color:#e6e8eb}
+html[data-theme=dark] body{color:#e4e5e7}html[data-theme=dark] header{background:#1c1c1c}html[data-theme=dark] header .ober{color:#75abe9}html[data-theme=dark] nav{background:#1c1c1c}html[data-theme=dark] nav button{background:#1c1c1c}html[data-theme=dark] h2{color:#75abe9}html[data-theme=dark] .karte{background:#1c1c1c}html[data-theme=dark] .alltag{background:#2a3320}html[data-theme=dark] .alltag details{background:#1c1c1c}html[data-theme=dark] .merke{background:#252829}html[data-theme=dark] .station{background:#1c1c1c}html[data-theme=dark] .station.zu{background:#212121}html[data-theme=dark] .station p{color:#e4e5e7}html[data-theme=dark] .station .nr{color:#75abe9}html[data-theme=dark] .balken{background:#2b2b2b}html[data-theme=dark] .status{color:#e4e5e7}html[data-theme=dark] .badge{background:#2b2b2b}html[data-theme=dark] .btn.zweit{background:#1c1c1c;color:#75abe9}html[data-theme=dark] .seite{background:#1c1c1c}html[data-theme=dark] .fach span{background:#2b2b2b}html[data-theme=dark] .optionen label{background:#1c1c1c}html[data-theme=dark] .optionen label:hover{background:#212121}html[data-theme=dark] input[type=text],html[data-theme=dark] select{border:1px solid #5c5c5c}html[data-theme=dark] .fortschritt{color:#e4e5e7}html[data-theme=dark] th{background:#252829}html[data-theme=dark] .klein{color:#e4e5e7}html[data-theme=dark] footer{color:#e4e5e7}html[data-theme=dark] .formel{background:#1c1c1c}html[data-theme=dark] .anzeige div{background:#252829}html[data-theme=dark] .szene{background:#1c1c1c}html[data-theme=dark] .tb{background:#192c3a}html[data-theme=dark] .btn.zweit.klein{color:#75abe9}
+html[data-theme=dark] [style*="background:#fafafa"]{background:#212121!important}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
+.themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -113,7 +124,7 @@ svg text{font-family:Arial,sans-serif}
     <div class="ober">EIE 11 · Informationselektroniker · Installations- und Energietechnik · LF 5</div>
     <h1>Lernfit IET – deine Lernlandkarte fürs Schuljahr</h1>
   </div>
-</header>
+<button type="button" class="themaknopf" onclick="themaWechseln()" title="Hell/Dunkel umschalten">🌙 Dunkel</button></header>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer><span>Installations- und Energietechnik · LF 5 Elektroenergieversorgung und Sicherheit von Anlagen und Geräten konzipieren · EIE 11</span><span>index.html</span></footer>
@@ -950,7 +961,7 @@ function karteikarten(id){
  const st=STAPEL[id]; if(!st||!st.queue.length) neueRunde(id);
  const q=STAPEL[id].queue,i=q[0],k=KARTEN[id][i];
  $("#inhalt").innerHTML=kopf+`<p class="klein">Runde ${STAPEL[id].runde} · noch ${q.length} ${q.length===1?'Karte':'Karten'} in dieser Runde · Fach dieser Karte: ${fachVon(id,i)} · Klicke auf die Karte zum Umdrehen. Antworte erst im Kopf oder laut.</p>
-  <div class="flip" id="flip" onclick="this.classList.toggle('um')"><div class="innen"><div class="seite">${k[0]}</div><div class="seite rueck">${k[1]}</div></div></div>
+  <div class="flip" id="flip" onclick="this.classList.toggle('um')"><div class="innen"><div class="seite"><div>${k[0]}</div></div><div class="seite rueck"><div>${k[1]}</div></div></div></div>
   <button class="btn gruen" onclick="kartenWertung('${id}',true)">✓ Gewusst</button> <button class="btn zweit" onclick="kartenWertung('${id}',false)">✗ Nochmal</button>`;
 }
 function kartenWertung(id,ok){const q=STAPEL[id].queue,i=q.shift(),key=id+"-"+i,f=fachVon(id,i);
