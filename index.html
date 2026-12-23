@@ -666,7 +666,7 @@ const UB_AUFG={
  ub:()=>{const i=wahl([5,10,20,25,30,40,50,80,120,150,200]),r=wahl([1000,1200,1300,1500]);return {text:`Durch einen Menschen (R<sub>K</sub> = ${ohm(r)}) fließt ein Körperstrom von ${i} mA. Berechne die Berührungsspannung U<sub>B</sub>.`,l:i/1000*r,einheit:"V",nk:1,hilfen:["Formel: U<sub>B</sub> = I<sub>K</sub> · R<sub>K</sub>","mA · kΩ = V – oder rechne in A und Ω."],loes:`U<sub>B</sub> = ${i} mA · ${ohm(r)} = ${fx(i/1000*r,1)} V ${i/1000*r>50?"→ größer als U<sub>L</sub> = 50 V!":"→ unter U<sub>L</sub> = 50 V"}`};},
  ik:()=>{const u=wahl([24,42,50,60,100,120,160,230]),r=wahl([1000,1200,1300,1500]);return {text:`Ein Mensch (R<sub>K</sub> = ${ohm(r)}) berührt ein Teil, an ihm liegt eine Berührungsspannung von ${u} V an. Berechne den Körperstrom I<sub>K</sub> in mA.`,l:u/r*1000,einheit:"mA",nk:1,hilfen:["Formel umstellen: I<sub>K</sub> = U<sub>B</sub> / R<sub>K</sub>","V / kΩ = mA"],loes:`I<sub>K</sub> = ${u} V / ${ohm(r)} = ${fx(u/r*1000,1)} mA`};},
  ul:()=>{const r=wahl([1000,1200,1300,1500]),dc=Math.random()<0.5,u=dc?120:50;return {text:`Welcher Körperstrom fließt höchstens, wenn die maximal zulässige Berührungsspannung U<sub>L</sub> bei <b>${dc?"Gleichspannung (DC)":"Wechselspannung (AC)"}</b> anliegt? R<sub>K</sub> = ${ohm(r)}. Ergebnis in mA.`,l:u/r*1000,einheit:"mA",nk:1,hilfen:[`U<sub>L</sub> für Menschen: 50 V AC, 120 V DC`,"I<sub>K</sub> = U<sub>L</sub> / R<sub>K</sub>"],loes:`I<sub>K</sub> = ${u} V / ${ohm(r)} = ${fx(u/r*1000,1)} mA`};},
- rk:()=>{const r=wahl([1000,1100,1200,1250,1400,1500]),i=wahl([5,8,10,12]),u=i/1000*r;return {text:`Kontrollrechnung: An einem Körpermodell misst du bei ${de(u,1)} V einen Strom von ${i} mA. Berechne den Körperwiderstand R<sub>K</sub> in Ω. Liegt er im üblichen Bereich?`,l:r,einheit:"Ω",nk:0,hilfen:["R<sub>K</sub> = U / I",`mA in A umrechnen: ${i} mA = ${de(i/1000,3)} A`],loes:`R<sub>K</sub> = ${de(u,1)} V / ${de(i/1000,3)} A = ${de(r,0)} Ω → im Bereich 1 kΩ … 1,5 kΩ ✓`};}
+ rk:()=>{const r=wahl([1000,1100,1200,1250,1400,1500]),i=wahl([5,8,10,12]),u=i/1000*r;return {text:`Kontrollrechnung: An einem Körpermodell misst du bei ${de(u,2)} V einen Strom von ${i} mA. Berechne den Körperwiderstand R<sub>K</sub> in Ω. Liegt er im üblichen Bereich?`,l:r,einheit:"Ω",nk:0,hilfen:["R<sub>K</sub> = U / I",`mA in A umrechnen: ${i} mA = ${de(i/1000,3)} A`],loes:`R<sub>K</sub> = ${de(u,2)} V / ${de(i/1000,3)} A = ${de(r,0)} Ω → im Bereich 1 kΩ … 1,5 kΩ ✓`};}
 };
 function ubTrainer(ziel){
  const typ=Math.random()<0.12?"rk":wahl(["ub","ub","ik","ik","ul"]);
@@ -739,7 +739,7 @@ function muZ(){
 
 /* ---------- Rundung prüfen ---------- */
 function nkText(d){return d===0?"ganze Zahl":d===1?"1 Nachkommastelle":d+" Nachkommastellen";}
-function gerundetOk(v,l,d){const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}  /* ±1 in der letzten Stelle wegen Rundung der Zwischenwerte */
+function gerundetOk(v,l,d,weit){if(d===0&&!weit&&Math.abs(l-Math.round(l))<1e-6)return Math.abs(v-Math.round(l))<1e-6; /* genau ganze Ergebnisse (Stück, Kanal, MHz) ohne Toleranz */ const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}  /* ±1 in der letzten Stelle wegen Rundung der Zwischenwerte */
 
 /* ---------- Station 8: Fehlerstromkreis-Trainer ---------- */
 let FST=null;
@@ -796,7 +796,7 @@ function fsHilfe(){FST.h++;$("#fshilfe").innerHTML=FST.hilfen.slice(0,FST.h).map
 function fsPruefen(){
  let alle=true,leer=false;
  FST.felder.forEach(f=>{const e=$("#fs_"+f[0]),v=zahl(e.value);if(isNaN(v)){leer=true;alle=false;e.className="";return;}
-  const ok=gerundetOk(v,f[3],f[4]); e.className=ok?"ok":"nein"; if(!ok)alle=false;
+  const ok=gerundetOk(v,f[3],f[4],true); e.className=ok?"ok":"nein"; if(!ok)alle=false;
   $("#fsr_"+f[0]).innerHTML=ok?"✓":"";});
  if(!FST.geprueft&&!leer){FST.geprueft=true;const st=stand.trainer.fs||{r:0,n:0,serie:0};st.n++;if(alle){st.r++;st.serie++;}else st.serie=0;stand.trainer.fs=st;sichern();gmTrainer("fs",alle,alle?GM.TRAINER:0,st.serie);}
  $("#fsfb").innerHTML=leer?`<div class="hinweis">Fülle alle Felder aus (Zahl ohne Einheit).</div>`:(alle?`<div class="feedback ok"><b>Alles richtig!</b> ${FST.r.UB>50?`Die Berührungsspannung von ${de(FST.r.UB,1)} V liegt über U<sub>L</sub> = 50 V – ohne schnelle Abschaltung lebensgefährlich.`:""}</div>`:`<div class="feedback nein">Rote Felder stimmen noch nicht. Hast du richtig gerundet? Nutze die Hilfen oder vergleiche mit dem Lösungsweg.</div>`);
